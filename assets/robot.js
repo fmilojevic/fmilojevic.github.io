@@ -1,6 +1,6 @@
 // The page opens quietly. After a few seconds a small digital Filip peeks in from the side,
-// waves, and starts a researcher's day: pancakes, work (and a spilled tea), a seminar, soccer
-// with a friend, laundry, a letter from the editor, reading, sleep.
+// waves, and starts a researcher's day: pancakes, work (and a spilled tea), soccer with a
+// friend, laundry, a letter from the editor, reading, sleep.
 // Everything is drawn from the scene time, so pausing or resizing never breaks it.
 // Hover: it stops and waves. Click: it slides off and breakdances (or wakes up).
 (function () {
@@ -302,36 +302,6 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     if (t > 9.200 && t < 10.500) zzz(x + 12, -58);
   }
 
-  function seminar(t) { // 11.6s: a talk with a question that is not a question
-    var d = 11.6, x = X(.36), bx = x + 92, s = pop(t, d), i, q = t > 6.200 && t < 8.700, end = t > 9.200;
-    at(bx, s, function () {
-      shade(0, 34); ln([-30, 0, -22, -34], 2.400, C.wood2); ln([30, 0, 22, -34], 2.400, C.wood2); box(-51, -96, 102, 66, 4, C.wood); box(-48, -93, 96, 60, 2, C.white);
-      c.save(); c.beginPath(); c.rect(-48, -93, 96, 60); c.clip();
-      if (t < 3.500) { // network cascade
-        var n = [[-34, -72], [-20, -84], [-14, -62], [2, -76], [16, -86], [18, -62], [34, -74]], e = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6], [2, 5]], z = [2.700, 2.200, 2.450, 1.800, 2.150, 2.250, 2.700];
-        e.forEach(function (p) { ln([n[p[0]][0], n[p[0]][1], n[p[1]][0], n[p[1]][1]], 1.200, t > z[p[0]] || t > z[p[1]] ? '#e3e9e5' : '#9dbcab') });
-        n.forEach(function (p, m) { if (t > z[m]) { dot(p[0], p[1], 4, '#cfd8d2'); dot(p[0], p[1], 2.700, C.white) } else dot(p[0], p[1], 4, m === 3 ? C.coral : '#42664f') });
-        box(-24, -49, 48, 2.500, 1, '#d5ddd8'); box(-16, -43, 32, 2.500, 1, '#d5ddd8');
-      } else if (!end) { // two demand curves, alone and together
-        ln([-36, -86, -36, -44, 38, -44], 1.500, '#4a5a52'); var g = io(sg(t, 3.700, 4.500)), h = io(sg(t, 4.700, 5.500));
-        c.save(); c.beginPath(); c.rect(-48, -93, 14 + 78 * g, 60); c.clip(); c.strokeStyle = '#7fa891'; c.lineWidth = 2.200; c.beginPath(); c.moveTo(-32, -72); c.quadraticCurveTo(-20, -50, 32, -47); c.stroke(); c.restore();
-        c.save(); c.beginPath(); c.rect(-48, -93, 14 + 78 * h, 60); c.clip(); c.strokeStyle = C.coral; c.lineWidth = 2.200; c.beginPath(); c.moveTo(-28, -85); c.quadraticCurveTo(-8, -58, 35, -52); c.stroke(); c.restore();
-        if (h > .9) { ln([-15, -60, -8, -67], 1.500, '#4a5a52'); ln([-12, -67, -8, -67, -8, -63], 1.500, '#4a5a52') }
-      } else { c.fillStyle = '#42664f'; c.font = '600 14px "Source Serif 4",Georgia,serif'; c.textAlign = 'center'; c.fillText('Thank you!', 0, -59) }
-      c.restore();
-    });
-    var pt = t > .8 && !end && !(q && t > 6.500), wag = Math.sin(t * 3.200) * 3;
-    bot({ x: x, look: q ? 1 : end ? 0 : Math.sin(t * 1.300) > .2 ? .9 : 0, ly: q ? .6 : pt ? -.4 : 0, eye: end ? 'happy' : q && t > 7.300 ? 'sleepy' : 'open', free: -1, hold: 1, nod: q && t > 7.300 ? Math.abs(Math.sin(t * 5)) * 1.500 : 0, sq: end ? 1 - .14 * bump(t, 9.500, 10.300) : 1,
-      L: pt ? [-16 + wag * .6, -23 + wag] : q ? [-5, -17] : null, R: pt ? [21, -34 + wag * .5] : q ? [5, -17] : null, front: function () { if (pt) ln([20, -34 + wag * .5, 41, -48 + wag * 1.800], 2, C.wood) } });
-    [[56, C.blue], [88, C.gold], [120, '#c3a7cf']].forEach(function (a, k) { // the audience, from behind
-      at(x + a[0], back(sg(t, .2 + k * .1, .6 + k * .1)) * (1 - io(sg(t, d - .4, d))), function () {
-        var bob = end ? Math.abs(Math.sin(t * 9 + k)) * 2.500 : k === 1 && q && t > 7.600 ? Math.sin(t * 2) : 0; c.translate(0, -bob);
-        box(-9, -7, 18, 9, 4, a[1]); if (k === 2 && t > 5.700 && t < 8.700) { ln([8, -5, 12, -25 + Math.sin(t * 8)], 3.400, a[1]); dot(12, -26 + Math.sin(t * 8), 2.700, C.head) }
-        if (end) [-1, 1].forEach(function (e) { dot(e * (3 + 3 * Math.abs(Math.sin(t * 14 + k))), -23, 2.500, C.head) });
-        ln([0, -20, 0, -24], 1.500, C.limb); dot(0, -25, 1.900, a[1]); box(-9.500, -21, 19, 14, 5.500, C.head); ln([-3, -15, 3, -15], 1.200, C.limb); ln([-3, -12, 3, -12], 1.200, C.limb);
-      }) });
-    say('More of a comment\u2026', x + 126, -30, q ? back(sg(t, 6.200, 6.450)) * (1 - sg(t, 8.500, 8.700)) : 0);
-  }
   function letter(t) { // 7.4s: the editor has written
     var d = 7.4, x = X(.74) - 65, fall = io(sg(t, .2, 1.500)), open = sg(t, 2, 2.300), ey = mix(-120, -25, fall), sway = Math.sin(t * 5) * 13 * (1 - fall), yes = t > 4.100, out = 1 - sg(t, 6.800, 7.100), tense = t > 2.300 && !yes, i;
     bot({ x: x, look: t < 1.500 ? sway / 16 : 0, ly: t < 1.500 ? -1.200 + fall : yes ? 0 : 1, eye: yes ? 'happy' : tense ? 'wide' : 'open', hold: 1, tilt: tense ? Math.sin(clock * 38) * .012 : 0, up: yes && out > .5 ? Math.abs(Math.sin(t * 8)) * 8 : 0,
@@ -392,7 +362,6 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     { f: cook, d: 8.74, s: [2.76, 1.26], a: near(.74, -37), b: near(.74, -37) },
     { f: work, d: 8.2, a: near(.36, 0), b: near(.36, 0) },
     { f: clean, d: 6, a: near(.36, 0), b: near(.36, 0) },
-    { f: seminar, d: 10.6, s: [7.4, 1], a: near(.36, 0), b: near(.36, 0) },
     { f: soccer, d: 10.8, a: near(.27, 0), b: near(.27, 0), muddy: 1 },
     { f: laundry, d: 8.4, s: [2.6, 1.6], a: near(.74, -41), b: near(.74, -65) },
     { f: letter, d: 7.4, a: near(.74, -65), b: near(.74, -65) },
