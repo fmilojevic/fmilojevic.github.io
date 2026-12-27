@@ -83,6 +83,7 @@
     .band a:hover{color:#fff}
     .band a:focus-visible{outline-color:#fff}
     .bot{position:absolute;left:0;bottom:0;width:48px;height:55px;padding:0;border:0;background:none;cursor:pointer;transform:translateX(-60px);-webkit-tap-highlight-color:transparent}
+    .stage{position:absolute;left:0;bottom:0;width:100%;height:80px;overflow:visible;pointer-events:none}
     .bot svg{display:block;width:100%;height:100%;overflow:visible}
     .bot:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
     h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
@@ -156,6 +157,11 @@
       </div>
       <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
     </header>
+    <svg class="stage" aria-hidden="true">
+      <g data-s="door" opacity="0"><rect x="-24" y="-66" width="48" height="67" rx="5" fill="#1b2e25" stroke="#8fc3a6" stroke-width="2.4"/>
+        <g data-s="leaf"><rect x="-22" y="-64" width="44" height="64" rx="3.5" fill="#5f8f77"/><rect x="-14" y="-56" width="28" height="20" rx="3" fill="#4d7a64"/><circle cx="14" cy="-27" r="2.6" fill="#f2c879"/></g></g>
+      <g data-s="dust" fill="#d9cba6"></g>
+    </svg>
     <button class="bot" type="button" aria-label="Say hi to the robot">
       <svg viewBox="0 0 34 39" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
         <g stroke="#8fc3a6" stroke-width="3" fill="none"><path data-p="l1" d="M13 29v8h2"/><path data-p="l2" d="M21 29v8h2"/></g>
@@ -167,6 +173,12 @@
           <rect x="6.5" y="4.5" width="21" height="13.5" rx="5" fill="#cfeadb"/>
           <rect x="9.3" y="7.3" width="15.4" height="7.8" rx="3.6" fill="#20382c"/>
           <g data-p="eyes" fill="#cfeadb"><ellipse data-p="e1" cx="14" cy="11.2" rx="1.5" ry="1.7"/><ellipse data-p="e2" cx="20" cy="11.2" rx="1.5" ry="1.7"/></g>
+          <g data-p="hat" opacity="0" fill="#fff"><path d="M10.5 6V1.5C6.5 1 7-5 11.5-4.3 13-8 21-8 22.5-4.3 27-5 27.5 1 23.5 1.5V6z"/><path d="M10.5 3.6h13" stroke="#b9cfc2" stroke-width="1"/></g>
+          <g data-p="prop">
+            <g data-p="pan" opacity="0"><path d="M31 22h7" stroke="#2a2f2c" stroke-width="2.2"/><path d="M37 20.5h15c0 3.6-2 5-4 5h-7c-2 0-4-1.400-4-5z" fill="#2a2f2c"/><path data-p="steam" d="M42 15c-1.500-2 1.500-3 0-5M47 15c-1.500-2 1.500-3 0-5" stroke="#eef4f0" stroke-width="1.100" fill="none"/></g>
+            <g data-p="cake" opacity="0"><ellipse rx="6" ry="1.900" fill="#f0c169"/><path d="M-5.500 .6Q0 3 5.500 .6" stroke="#c98b3c" stroke-width="1.200" fill="none"/></g>
+            <g data-p="broom" opacity="0"><path d="M29 9 35 31" stroke="#c9a26b" stroke-width="1.900"/><path d="M32.500 31.500 38 30 42 38.500H33z" fill="#f2c879"/><path d="M36 33l1 5M38 33l2 5" stroke="#c98b3c" stroke-width=".8"/></g>
+          </g>
         </g>
       </svg>
     </button>
@@ -309,55 +321,125 @@
   })();
   </script>
   <script>
-  // Robot: strolls along the bottom and taps dots. Hover: it stops and waves. Click: it jumps.
+  // Robot: strolls along the bottom, taps dots, and now and then a door appears and it
+  // comes back out to sweep or to cook. Hover: it stops and waves. Click: it jumps.
   (function(){
-    var b=document.querySelector('.bot'),band=b.parentNode,P={};
+    var b=document.querySelector('.bot'),band=b.parentNode,net=document.getElementById('net'),P={},S={};
     b.querySelectorAll('[data-p]').forEach(function(e){P[e.getAttribute('data-p')]=e});
-    var set=function(k,v){P[k].setAttribute('transform',v)};
-    var x=-40,y=0,dir=1,mode='walk',t=0,until=3,ph=0,clock=0,last=0,raf=0,hover=false,net=document.getElementById('net'),aim=null,fired=false,K=48/34;
+    band.querySelectorAll('[data-s]').forEach(function(e){S[e.getAttribute('data-s')]=e});
+    var tf=function(e,v){e.setAttribute('transform',v)},op=function(e,v){e.setAttribute('opacity',Math.max(0,Math.min(1,v)).toFixed(2))};
+    var clamp=function(v){return v<0?0:v>1?1:v};
+    var K=48/34,x=-56,dir=1,mode='walk',t=0,until=3,ph=0,clock=0,last=0,raf=0,hover=false,jump=0;
+    var aim=null,fired=false,turn=false,shown=false,taps=0,skit='',next=Math.random()<.5?'sweep':'cook',prop=0,alpha=1,dx=0,dust=[],H=0,W=0;
     function to(m,u){mode=m;t=0;until=u}
+    function door(grow,open,shake){
+      op(S.door,grow>0?1:0);
+      tf(S.door,'translate('+(dx+(shake||0)).toFixed(1)+' 80) scale(1 '+grow.toFixed(3)+')');
+      tf(S.leaf,'translate(-22 0) scale('+(1-.86*open).toFixed(3)+' 1) translate(22 0)');
+    }
+    function startSkit(){
+      skit=next;next=skit==='cook'?'sweep':'cook';taps=0;
+      dx=x+24+dir*62;if(dx<40||dx>W-40){dir=-dir;dx=x+24+dir*62}
+      dx=Math.max(40,Math.min(W-40,dx));to('go',99);
+    }
+    function dusty(){
+      dust=[];S.dust.textContent='';
+      for(var i=0;i<7;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('r',(1.4+Math.random()*1.5).toFixed(1));S.dust.appendChild(c);
+        dust.push({e:c,x:x+24+dir*(48+i*13+Math.random()*8),y:77-Math.random()*2.5,push:0})}
+    }
     function pose(){
-      var walk=mode==='walk'&&!hover,sw=walk?Math.sin(ph)*24:0,look=hover?0:dir*2,L=walk?-sw*.8:0,R=-L;
-      if(mode==='look'&&!hover)look=Math.sin(t*2.6)*2.6;
-      if(mode==='jump'){look=0;L=120*Math.sin(Math.PI*t/until);R=-L}
-      else if(hover)R=-118+Math.sin(clock*13)*30;
-      else if(mode==='tap'){
-        var q=Math.min(1,t/.35)*Math.min(1,(until-t)/.3),side=aim.x<x+17*K?-1:1;look=side*2.4;
-        var g=Math.atan2(-(aim.x-x-(17+side*8)*K),aim.y-(band.clientHeight-55+21*K))*180/Math.PI*Math.max(0,q);
+      var moving=!hover&&!jump&&(mode==='walk'||mode==='sweep'||mode==='out'||(mode==='go'&&t>.4));
+      var sw=moving?Math.sin(ph)*24:0,L=moving?-sw*.8:0,R=-L,look=dir*2,lookY=0,hold=0,cake=null,rock=0;
+      if(mode==='look')look=Math.sin(t*2.6)*2.6;
+      if(mode==='tap'){
+        var q=clamp(t/.35)*clamp((until-t)/.3),side=aim.x<x+17*K?-1:1;look=side*2.4;
+        var g=Math.atan2(-(aim.x-x-(17+side*8)*K),aim.y-(H-55+21*K))*180/Math.PI*q;
         if(side<0)L=g;else R=g;
       }
-      set('l1','rotate('+sw+' 13 29)');set('l2','rotate('+(-sw)+' 21 29)');
-      set('a1','rotate('+L+' 9 21)');set('a2','rotate('+R+' 25 21)');
-      set('top','translate(0 '+(walk?-Math.abs(Math.cos(ph))*.9:0)+')');
-      set('eyes','translate('+look+' 0)');
+      if(prop>0){
+        hold=dir;
+        var arm=skit==='cook'?-80:-58+Math.sin(t*7)*6;
+        if(mode==='sweep')rock=hover?0:Math.sin(t*7)*11;
+        if(mode==='cook'){
+          // two clean flips, then one that lands on the hat
+          var u=t<1?-1:t<1.9?(t-1)/.9:t<2.6?-1:t<3.5?(t-2.6)/.9:t<4.1?-1:clamp((t-4.1)/1.1);
+          if(t<4.1){cake=u<0?[44.5,20,0]:[44.5,20-26*Math.sin(Math.PI*u),360*u];if(u>=0)arm=-80-14*Math.sin(Math.PI*Math.min(1,u*3))}
+          else{cake=[44.5-27.5*u,20-34*Math.sin(Math.PI*u*.5)-14*Math.sin(Math.PI*u)+(u>=1?5.5:5.5*u),360*u];
+            if(u>=1){cake=[17,-8.500,Math.sin(t*9)*3]}}
+          look=u>=0||t>4.1?dir*1.4:dir*2.2;lookY=t>4.1||u>=0?-1.7:.4;
+          if(t>5.4)look=Math.sin(t*5)*1.6;
+        }else if(skit==='cook')cake=[44.5,20,0];
+        if(hold>0)R=arm;else L=-arm;
+      }
+      if(hover&&alpha>.5&&!jump){
+        look=0;lookY=0;var w=-118+Math.sin(clock*13)*30;
+        if(hold>0)L=-w;else R=w;
+      }
+      if(jump){look=0;var a=120*Math.sin(Math.PI*jump/.65);if(hold<=0)R=-a;if(hold>=0)L=a}
+      tf(P.l1,'rotate('+sw+' 13 29)');tf(P.l2,'rotate('+(-sw)+' 21 29)');
+      tf(P.a1,'rotate('+L+' 9 21)');tf(P.a2,'rotate('+R+' 25 21)');
+      tf(P.top,'translate(0 '+(moving?-Math.abs(Math.cos(ph))*.9:0)+')');
+      tf(P.eyes,'translate('+look+' '+lookY+')');
+      var cook=skit==='cook'?prop:0,sweep=skit==='sweep'?prop:0;
+      op(P.hat,cook);op(P.pan,cook);op(P.broom,sweep);op(P.cake,cake?cook:0);
+      op(P.steam,.35+.35*Math.sin(clock*3));
+      tf(P.prop,dir<0?'translate(34 0) scale(-1 1)':'');
+      tf(P.broom,'rotate('+rock+' 31 18)');
+      if(cake)tf(P.cake,'translate('+cake[0].toFixed(1)+' '+cake[1].toFixed(1)+') rotate('+cake[2].toFixed(0)+')');
       var ry=clock%3.7<.13?.3:1.7;P.e1.setAttribute('ry',ry);P.e2.setAttribute('ry',ry);
-      b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      b.style.opacity=alpha;b.style.pointerEvents=alpha>.5?'':'none';
+      b.style.transform='translate('+x.toFixed(1)+'px,'+(jump?-24*Math.sin(Math.PI*jump/.65):0).toFixed(1)+'px)';
     }
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){x=24;dir=0;mode='still';pose();b.disabled=true;b.style.cursor='default';return}
-    function frame(now){
-      var dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;y=0;
-      var W=band.clientWidth;
-      if(!hover||mode==='jump'||mode==='away')t+=dt;
-      if(mode==='walk'&&!hover){
+    function step(dt){
+      t+=dt;
+      if(mode==='walk'){
         x+=dir*38*dt;ph+=dt*9;
-        if(dir>0?x>W+8:x<-58){to('away',4)}
+        if(dir>0?x>W-56:x<8){turn=true;to('look',1.3)}
         else if(t>until&&x>16&&x<W-64){
-          aim=net.reach(x+17*K,band.clientHeight-30,150);fired=false;
+          if(taps>=(shown?3:1)){shown=true;return startSkit()}
+          aim=net.reach(x+17*K,H-30,150);fired=false;taps++;
           aim?to('tap',1.5):to('look',2.2);
         }
-      }else if(mode==='tap'&&!hover&&!fired&&t>.5){
-        fired=true;var sd=aim.x<x+17*K?-1:1,hx=x+(17+sd*8)*K,hy=band.clientHeight-55+21*K,d=Math.hypot(aim.x-hx,aim.y-hy);
-        net.tap(aim,hx+(aim.x-hx)/d*11,hy+(aim.y-hy)/d*11);
-      }else if(mode==='jump'){y=-24*Math.sin(Math.PI*Math.min(1,t/until))}
-      if(mode!=='walk'&&t>=until){
-        if(mode==='away'){dir=-dir;x=dir>0?-56:W+6}
-        y=0;to('walk',2.5+Math.random()*4);
+      }else if(mode==='tap'){
+        if(!fired&&t>.5){fired=true;var sd=aim.x<x+17*K?-1:1,hx=x+(17+sd*8)*K,hy=H-55+21*K,d=Math.hypot(aim.x-hx,aim.y-hy);
+          net.tap(aim,hx+(aim.x-hx)/d*11,hy+(aim.y-hy)/d*11)}
+      }else if(mode==='go'){
+        door(clamp(t/.4),clamp((t-.5)/.4));
+        if(t>.4){var gap=dx-24-x;ph+=dt*9;if(Math.abs(gap)<1.5&&t>.95){x=dx-24;to('in',2.7)}else x+=Math.max(-38*dt,Math.min(38*dt,gap))}
+      }else if(mode==='in'){
+        alpha=t<1.8?1-clamp(t/.35):clamp((t-2.2)/.35);
+        if(t>1){prop=1;dir=dx<W/2?1:-1}
+        door(1,t<1.7?1-clamp((t-.35)/.3):clamp((t-1.8)/.35),t>.8&&t<1.65?Math.sin(t*60)*1.6:0);
+        if(t>=until){alpha=1;to('out',1.5)}
+        return;
+      }else if(mode==='out'){
+        x+=dir*38*dt;ph+=dt*9;door(1-clamp((t-1)/.4),1-clamp((t-.45)/.3));
+        if(t>=until){door(0,0);if(skit==='sweep')dusty();to(skit,skit==='sweep'?6.5:7.2)}
+        return;
+      }else if(mode==='sweep'){
+        ph+=dt*5;x+=dir*17*dt;x=Math.max(6,Math.min(W-54,x));
+        var bx=x+24+dir*36;
+        dust.forEach(function(p){if((bx-p.x)*dir>0){p.push+=Math.abs(bx-p.x);p.x=bx+dir*Math.random()*5}});
       }
+      if(mode==='sweep'||mode==='cook')prop=clamp((until-t)/.35);
+      dust.forEach(function(p){p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1));op(p.e,mode==='sweep'?Math.min(clamp(t/.4),1-p.push/45,clamp((until-t)/.5)):0)});
+      if(mode!=='walk'&&mode!=='go'&&t>=until){
+        if(turn){dir=-dir;turn=false}
+        if(mode==='sweep'||mode==='cook'){prop=0;skit='';dust=[];S.dust.textContent=''}
+        to('walk',2.5+Math.random()*3);
+      }
+    }
+    function frame(now){
+      var dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;W=band.clientWidth;H=band.clientHeight;
+      if(jump){jump+=dt;if(jump>=.65)jump=0}
+      else if(!hover||alpha<1)step(dt);
       pose();raf=requestAnimationFrame(frame);
     }
     b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
     b.addEventListener('pointerleave',function(){hover=false});
-    b.addEventListener('click',function(){if(mode!=='jump'&&mode!=='away')to('jump',.65)});
+    b.addEventListener('click',function(){if(!jump&&alpha===1)jump=.001});
     function run(on){if(on&&!raf){last=0;raf=requestAnimationFrame(frame)}else if(!on&&raf){cancelAnimationFrame(raf);raf=0}}
     pose();
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){run(e[e.length-1].isIntersecting)}).observe(band);else run(true);
