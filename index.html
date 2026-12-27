@@ -52,7 +52,7 @@
       "Development Economics",
       "Digital Platforms",
       "Public Policy",
-      "Machine Intelligence"
+      "Artificial Intelligence"
     ],
     "sameAs": [
       "https://scholar.google.com/citations?hl=en&user=UQQfJKcAAAAJ",
@@ -145,7 +145,7 @@
     <header class="intro" id="about">
       <div>
       <h1>Filip Milojević</h1>
-      <p>I study how digital platforms and machine intelligence interact with human behavior and decisions, with applications to industrial organization, public policy, and development.</p>
+      <p>I study how digital platforms and AI interact with human behavior and decisions, with applications to industrial organization, public policy, and development.</p>
       <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago.</p>
       <div class="contact">
         <a href="mailto:fmiloje@mit.edu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>fmiloje@mit.edu</a>
@@ -169,10 +169,11 @@
           <g stroke="#8fc3a6" stroke-width="2.6" fill="none"><path data-p="a1" d="M9 21v7"/><path data-p="a2" d="M25 21v7"/></g>
           <path d="M17 5V2" stroke="#8fc3a6" stroke-width="1.8"/><circle cx="17" cy="1.6" r="1.9" fill="#f2c879"/>
           <rect x="10" y="18.5" width="14" height="12" rx="3.5" fill="#a9d8bc"/>
-          <circle cx="17" cy="24.5" r="1.8" fill="#20382c"/>
+          <circle data-p="chest" cx="17" cy="24.5" r="1.8" fill="#20382c"/>
           <rect x="6.5" y="4.5" width="21" height="13.5" rx="5" fill="#cfeadb"/>
-          <rect x="9.3" y="7.3" width="15.4" height="7.8" rx="3.6" fill="#20382c"/>
+          <rect data-p="visor" x="9.3" y="7.3" width="15.4" height="7.8" rx="3.6" fill="#20382c"/>
           <g data-p="eyes" fill="#cfeadb"><ellipse data-p="e1" cx="14" cy="11.2" rx="1.5" ry="1.7"/><ellipse data-p="e2" cx="20" cy="11.2" rx="1.5" ry="1.7"/></g>
+          <g data-p="back" opacity="0" stroke="#7fae94" stroke-width="1.300" fill="none"><path d="M13 9.500h8M13 12.500h8"/><rect x="13" y="21.500" width="8" height="6" rx="1.500"/></g>
           <g data-p="hat" opacity="0" fill="#fff"><path d="M10.5 6V1.5C6.5 1 7-5 11.5-4.3 13-8 21-8 22.5-4.3 27-5 27.5 1 23.5 1.5V6z"/><path d="M10.5 3.6h13" stroke="#b9cfc2" stroke-width="1"/></g>
           <g data-p="prop">
             <g data-p="pan" opacity="0"><path d="M31 22h7" stroke="#2a2f2c" stroke-width="2.2"/><path d="M37 20.5h15c0 3.6-2 5-4 5h-7c-2 0-4-1.400-4-5z" fill="#2a2f2c"/><path data-p="steam" d="M42 15c-1.500-2 1.500-3 0-5M47 15c-1.500-2 1.500-3 0-5" stroke="#eef4f0" stroke-width="1.100" fill="none"/></g>
@@ -291,7 +292,6 @@
         x.globalAlpha=p.a;x.fillStyle='#a9d8bc';x.beginPath();x.arc(p.x,p.y,p.s+.5,0,7);x.fill()});
       pings.forEach(function(q){
         var k=q.f/26;x.strokeStyle='#f2c879';x.lineWidth=1.6;
-        if(k<.6){x.globalAlpha=.9*(1-k/.6);x.setLineDash([3,4]);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.p.x,q.p.y);x.stroke();x.setLineDash([])}
         x.globalAlpha=1-k;x.beginPath();x.arc(q.p.x,q.p.y,4+13*k,0,7);x.stroke()});
       x.globalAlpha=1;
     }
@@ -312,9 +312,9 @@
       if(best)leave(best);
     });
     function leave(p){timers.forEach(clearTimeout);timers=[];p.out=true;go();timers.push(setTimeout(round,260))}
-    // Used by the robot: find a dot within reach, and tap it.
-    c.reach=function(px,py,R){var o=N.filter(function(p){var d=Math.hypot(p.x-px,p.y-py);return !p.out&&p.y<py-4&&d>26&&d<R});return o[Math.floor(Math.random()*o.length)]};
-    c.tap=function(p,px,py){pings.push({p:p,x:px,y:py,f:0});leave(p)};
+    // Used by the robot: find a dot it can touch, and touch it.
+    c.reach=function(px){var o=N.filter(function(p){var d=Math.abs(p.x-px);return !p.out&&p.y<H-36&&p.y>H-96&&d<150&&p.x>10&&p.x<W-10});return o[Math.floor(Math.random()*o.length)]};
+    c.tap=function(p){pings.push({p:p,f:0});leave(p)};
     var w=0,h=0;addEventListener('resize',function(){if(band.clientWidth!==w||band.clientHeight!==h){w=band.clientWidth;h=band.clientHeight;build()}});
     w=band.clientWidth;h=band.clientHeight;build();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
@@ -330,7 +330,7 @@
     var tf=function(e,v){e.setAttribute('transform',v)},op=function(e,v){e.setAttribute('opacity',Math.max(0,Math.min(1,v)).toFixed(2))};
     var clamp=function(v){return v<0?0:v>1?1:v};
     var K=48/34,x=-56,dir=1,mode='walk',t=0,until=3,ph=0,clock=0,last=0,raf=0,hover=false,jump=0;
-    var aim=null,fired=false,turn=false,shown=false,taps=0,skit='',next=Math.random()<.5?'sweep':'cook',prop=0,alpha=1,dx=0,dust=[],H=0,W=0;
+    var aim=null,sideX=0,fired=false,turn=false,shown=false,taps=0,skit='',next=Math.random()<.5?'sweep':'cook',prop=0,alpha=1,dx=0,dust=[],H=0,W=0;
     function to(m,u){mode=m;t=0;until=u}
     function door(grow,open,shake){
       op(S.door,grow>0?1:0);
@@ -349,13 +349,13 @@
         dust.push({e:c,x:x+24+dir*(48+i*13+Math.random()*8),y:77-Math.random()*2.5,push:0})}
     }
     function pose(){
-      var moving=!hover&&!jump&&(mode==='walk'||mode==='sweep'||mode==='out'||(mode==='go'&&t>.4));
+      var moving=!hover&&!jump&&(mode==='walk'||mode==='sweep'||mode==='out'||(mode==='go'&&t>.4)||mode==='totap');
       var sw=moving?Math.sin(ph)*24:0,L=moving?-sw*.8:0,R=-L,look=dir*2,lookY=0,hold=0,cake=null,rock=0;
       if(mode==='look')look=Math.sin(t*2.6)*2.6;
-      if(mode==='tap'){
-        var q=clamp(t/.35)*clamp((until-t)/.3),side=aim.x<x+17*K?-1:1;look=side*2.4;
-        var g=Math.atan2(-(aim.x-x-(17+side*8)*K),aim.y-(H-55+21*K))*180/Math.PI*q;
-        if(side<0)L=g;else R=g;
+      var turned=0,ext=0,side=1;
+      if(mode==='tap'&&!hover&&!jump){
+        turned=clamp(t/.3)*clamp((until-t)/.3);ext=clamp((t-.35)/.35)*clamp((1.75-t)/.3);
+        side=aim.x<x+17*K?-1:1;look=0;
       }
       if(prop>0){
         hold=dir;
@@ -379,7 +379,17 @@
       if(jump){look=0;var a=120*Math.sin(Math.PI*jump/.65);if(hold<=0)R=-a;if(hold>=0)L=a}
       tf(P.l1,'rotate('+sw+' 13 29)');tf(P.l2,'rotate('+(-sw)+' 21 29)');
       tf(P.a1,'rotate('+L+' 9 21)');tf(P.a2,'rotate('+R+' 25 21)');
-      tf(P.top,'translate(0 '+(moving?-Math.abs(Math.cos(ph))*.9:0)+')');
+      // While touching a dot the arm stretches from the shoulder up to it.
+      var arm1='M9 21v7',arm2='M25 21v7';
+      if(ext>0){
+        var sx=17+side*8,hx=(aim.x-x)/K,hy=(aim.y-(H-55))/K+1.5,e=ext*ext*(3-2*ext);
+        var line='M'+sx+' 21L'+(sx+(hx-sx)*e).toFixed(1)+' '+(28+(hy-28)*e).toFixed(1);
+        if(side<0){arm1=line;L=0;tf(P.a1,'')}else{arm2=line;R=0;tf(P.a2,'')}
+      }
+      P.a1.setAttribute('d',arm1);P.a2.setAttribute('d',arm2);
+      var sq=Math.max(.12,Math.abs(Math.cos(Math.PI*turned))),away=turned>.5;
+      op(P.visor,away?0:1);op(P.eyes,away?0:1);op(P.chest,away?0:1);op(P.back,away?1:0);
+      tf(P.top,'translate('+(17*(1-sq)).toFixed(2)+' '+(moving?-Math.abs(Math.cos(ph))*.9:0)+') scale('+sq.toFixed(3)+' 1)');
       tf(P.eyes,'translate('+look+' '+lookY+')');
       var cook=skit==='cook'?prop:0,sweep=skit==='sweep'?prop:0;
       op(P.hat,cook);op(P.pan,cook);op(P.broom,sweep);op(P.cake,cake?cook:0);
@@ -399,12 +409,16 @@
         if(dir>0?x>W-56:x<8){turn=true;to('look',1.3)}
         else if(t>until&&x>16&&x<W-64){
           if(taps>=(shown?3:1)){shown=true;return startSkit()}
-          aim=net.reach(x+17*K,H-30,150);fired=false;taps++;
-          aim?to('tap',1.5):to('look',2.2);
+          aim=net.reach(x+24);fired=false;taps++;
+          if(!aim)return to('look',2.2);
+          sideX=aim.x-24-21*(aim.x>x+24?1:-1);if(sideX<2)sideX=aim.x-3;if(sideX>W-50)sideX=aim.x-45;
+          to('totap',99);
         }
       }else if(mode==='tap'){
-        if(!fired&&t>.5){fired=true;var sd=aim.x<x+17*K?-1:1,hx=x+(17+sd*8)*K,hy=H-55+21*K,d=Math.hypot(aim.x-hx,aim.y-hy);
-          net.tap(aim,hx+(aim.x-hx)/d*11,hy+(aim.y-hy)/d*11)}
+        if(!fired&&t>.75){fired=true;net.tap(aim)}
+      }else if(mode==='totap'){
+        var gx=sideX-x;dir=gx<0?-1:1;ph+=dt*9;
+        if(Math.abs(gx)<1.5){x=sideX;to('tap',2.3)}else x+=Math.max(-38*dt,Math.min(38*dt,gx));
       }else if(mode==='go'){
         door(clamp(t/.4),clamp((t-.5)/.4));
         if(t>.4){var gap=dx-24-x;ph+=dt*9;if(Math.abs(gap)<1.5&&t>.95){x=dx-24;to('in',2.7)}else x+=Math.max(-38*dt,Math.min(38*dt,gap))}
@@ -425,7 +439,7 @@
       }
       if(mode==='sweep'||mode==='cook')prop=clamp((until-t)/.35);
       dust.forEach(function(p){p.e.setAttribute('cx',p.x.toFixed(1));p.e.setAttribute('cy',p.y.toFixed(1));op(p.e,mode==='sweep'?Math.min(clamp(t/.4),1-p.push/45,clamp((until-t)/.5)):0)});
-      if(mode!=='walk'&&mode!=='go'&&t>=until){
+      if(mode!=='walk'&&mode!=='go'&&mode!=='totap'&&t>=until){
         if(turn){dir=-dir;turn=false}
         if(mode==='sweep'||mode==='cook'){prop=0;skit='';dust=[];S.dust.textContent=''}
         to('walk',2.5+Math.random()*3);
