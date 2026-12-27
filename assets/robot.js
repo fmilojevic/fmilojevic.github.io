@@ -1,12 +1,13 @@
 // The page opens quietly. After a few seconds a small digital Filip peeks in from the side,
-// waves, walks to the armchair in the corner and reads. Then he stays put. Each click plays
-// one short scene: a breakdance, pancakes, work and a spilled tea, soccer with a friend and
+// waves, walks to the armchair in the corner, reads for a while, turns off the lamp and dozes.
+// Each click (it wakes him up) plays
+// one short scene: a breakdance, pancakes, soccer with a friend and
 // the laundry after it, a letter from the editor. After that he goes back to his book.
 // Everything is drawn from the scene time, so pausing or resizing never breaks it.
 // Hover: he waves.
 (function () {
   var cv = document.getElementById('day'), c = cv.getContext('2d'), band = cv.parentNode;
-  var btn = band.querySelector('.bot'), net = document.getElementById('net');
+  var btn = band.querySelector('.bot');
   var HT = 136, W = 0, R = 0, ox = 0, TAU = Math.PI * 2;
   var clock = 0, hover = false, hv = 0, dance = 0, ghost = false, seen = null, from = 0, to = 0, botX = 0;
   var C = { body: '#a9d8bc', head: '#d9efe3', limb: '#86bb9d', dark: '#1d3128', gold: '#f2c879', cream: '#f3ead7',
@@ -155,21 +156,6 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
           c.globalAlpha = 1 - off; cake(q[0], q[1], q[2], sg(t, .9, 1.100)); c.globalAlpha = 1 }
       } });
   }
-  function puddle(k, a) { if (k < .02) return; var x = X(.36) + 52; c.globalAlpha = a; oval(x, -.5, 24 * k, 3.400 * Math.min(1, k * 1.300), '#b98048'); oval(x - 6 * k, -1.300, 9 * k, 1.100 * k, '#d9a873'); c.globalAlpha = 1 }
-  function clean(t) { // 6s: mops up the tea until the floor sparkles
-    var x = X(.36), px = x + 52, u = sg(t, .5, 3.400) * 4, mopping = u > 0 && u < 4, st = mopping ? Math.sin(u * TAU) : 0, have = back(sg(t, .05, .4)) * (1 - sg(t, 5.200, 5.500)), tip = 34 + st * 15, done = t > 3.700, i;
-    puddle(1 - io(u / 4), 1);
-    bot({ x: x + st * 2.500, look: done && t > 4.300 ? 0 : .9, ly: done && t > 4.300 ? 0 : .8, eye: done ? 'happy' : 'open', free: -1, hold: 1, tilt: st * .05, nod: done ? Math.sin(t * 9) * .8 : 0, up: 5 * bump(t, 3.750, 4.050),
-      L: have > .1 ? [6, -27] : null, R: have > .1 ? [15, -19] : null,
-      front: function () {
-        if (have < .05) return; c.save(); c.globalAlpha = cl(have); ln([3, -32, tip - 1, -7], 2.600, C.wood); c.translate(tip, 0); box(-4, -9, 8, 3.500, 1.500, C.sage);
-        for (var n = -3; n < 4; n++) ln([n * 1.100, -6, n * 2.400 - st * 2.500, 0], 2, n % 2 ? C.white : C.line); c.restore();
-      } });
-    for (i = 0; i < 3; i++) { // sparkles
-      var k = bump(t, 3.500 + i * .28, 4.400 + i * .28) * 6, sx = px + [-4, 15, 4][i], sy = [-7, -11, -20][i]; if (k < .3) continue;
-      c.fillStyle = C.white; c.beginPath(); c.moveTo(sx, sy - k); c.quadraticCurveTo(sx, sy, sx + k, sy); c.quadraticCurveTo(sx, sy, sx, sy + k); c.quadraticCurveTo(sx, sy, sx - k, sy); c.quadraticCurveTo(sx, sy, sx, sy - k); c.fill();
-    }
-  }
   function ball(x, y, rot, sx) {
     c.save(); c.translate(x, y); c.scale(sx || 1, 2 - (sx || 1)); c.rotate(rot); dot(0, 0, 6.500, C.white); dot(0, 0, 2.200, C.dark);
     for (var n = 0; n < 5; n++) { var a = n * TAU / 5; ln([Math.cos(a) * 2, Math.sin(a) * 2, Math.cos(a) * 4.400, Math.sin(a) * 4.400], .9, '#7d8f86'); dot(Math.cos(a) * 5.500, Math.sin(a) * 5.500, 1.200, C.dark) } c.restore();
@@ -228,45 +214,29 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     if (toss > 0 && toss < 1) jersey(mix(x, wx, toss), mix(-32, -26, toss) - 34 * Math.sin(Math.PI * toss), toss * 5, mix(1, .6, toss), 1);
     bubble('?', x - away - 14, -66, back(sg(t, 7.900, 8.200)) * (t > 7.900 ? 1 : 0) * (1 - sg(t, 9.200, 9.400)));
   }
-  var ran = 0;
-  function work(t, first) { // runs something on the computer, and the network reacts
-    if (t > 3) t += 2.200; // skip some typing
-    var d = 10.400, x = X(.36), s = pop(t, d), type = t > 1 && t < 5.600, oops = t > 8.150, tip = io(sg(t, 7.350, 7.600)), enter = bump(t, 5.700, 6.100), win = sg(t, 6.900, 7.200) * (1 - sg(t, 7.950, 8.150)), w = Math.sin(clock * 5) * .5 + .5, k = cl(s);
-    at(x, s, function () { box(-15, -44, 30, 40, 9, C.sage); ln([0, -8, 0, -2], 4, '#4a5a52'); ln([-10, -1.500, 10, -1.500], 3, '#4a5a52') });
-    if (first) ran = 0; if (t > 6 && !ran) { ran = 1; net.tapRandom() }
-    var y = [0, 1].map(function (i) { return type ? Math.max(0, Math.sin(clock * 19 + i * 2.800)) * 4 : 0 });
-    bot({ x: x, up: 10 * k + 5 * Math.abs(Math.sin(t * 8)) * win, noShade: k > .5, look: type ? Math.sin(t * 1.900) * .35 : oops ? 1 : 0, ly: type || t < 5.700 ? .7 : oops ? 1 : t < 6.900 ? -1.200 : 0, eye: oops ? 'wide' : win > .3 ? 'happy' : t > 6 && t < 6.900 ? 'wide' : 'open', nod: type ? Math.sin(clock * 9.500) * .5 : 0,
-      L: win > .02 ? [-21, mix(-22, -44, win)] : oops ? [-12, -32] : [mix(-14, -9, k), mix(-13, -24, k) - y[0]], R: win > .02 ? [21 + 5 * bump(t, 7.150, 7.500), mix(-22, -44, win) + 20 * bump(t, 7.150, 7.500)] : oops ? [12, -32] : [mix(14, 9, k), mix(-13, -24, k) - y[1] - 14 * bump(t, 5.550, 5.850)] });
-    at(x, s, function () {
-      shade(0, 40); box(-36, -26, 72, 5, 2, C.wood); box(-32, -21, 4.500, 21, 1.500, C.wood2); box(27.500, -21, 4.500, 21, 1.500, C.wood2);
-      c.globalAlpha = .07 + .04 * w; oval(0, -44, 24, 13, '#dff5ff'); c.globalAlpha = 1;
-      box(-14, -39.500, 28, 14, 2.500, '#4c6358'); dot(0, -32.500, 2, C.gold); box(-17, -27, 34, 2, 1, '#7f948a');
-      c.save(); c.translate(30, -26); c.rotate(tip * 1.450); c.translate(-30, 26);
-      box(22, -33, 8, 7.500, 1.500, C.coral); c.strokeStyle = C.coral; c.lineWidth = 1.500; c.beginPath(); c.arc(21.500, -29.500, 2.400, 1.600, 4.700); c.stroke(); c.restore();
-      if (t > 7.550 && t < 9.200) { var fl = sg(t, 7.550, 7.850), en = sg(t, 8.700, 9.200); ln([37, -25, 39.500, -23 + 0, 40, mix(-23, 0, fl)], 3.200 * (1 - en) + .01, '#b98048') }
-      if (!tip) [0, 1].forEach(function (i) { var u = (clock * .35 + i * .5) % 1; c.globalAlpha = Math.sin(Math.PI * u) * .55; ln([24.500 + i * 3, -36 - u * 9, 25.500 + i * 3 + Math.sin(u * 6) * 1.500, -39 - u * 9], 1.200, C.white); c.globalAlpha = 1 });
-      box(-31, -29, 13, 3, 1, C.blue); box(-30, -31.500, 11, 2.500, 1, C.cream);
-    });
-    puddle(back(sg(t, 7.800, 8.900)), 1);
-    bubble('***', x + 25, -72, back(sg(t, 6.900, 7.150)) * (t > 6.900 ? 1 : 0) * (1 - sg(t, 7.850, 8)));
-    bubble('!', x + 25, -72, back(sg(t, 8.200, 8.400)) * (t > 8.200 ? 1 : 0) * (1 - sg(t, 9.400, 9.600)));
-  }
   function chairX() { return W - 74 }
-  function sitting(t, gone) { // very little moves: a blink, and a page turn every 14 seconds
-    var x = chairX(), s = back(sg(t, 0, .45)) * (1 - io(gone)), k = cl(s), on = t > .6 && gone < .1, have = sg(t, .5, .8) * (1 - sg(gone, 0, .4)), flip = t > 5 ? sg(t % 14, 13.100, 13.800) : 0;
+  var SLEEPY = 15, OFF = SLEEPY + 5.7, ASLEEP = OFF + 1.6;
+  function sitting(t, gone, startled) { // reads, gets sleepy, pulls the lamp cord, dozes
+    var x = chairX(), s = back(sg(t, 0, .45)) * (1 - io(gone)), k = cl(s), z = t - SLEEPY, on = t > .6 && gone < .1 && t < OFF, have = sg(t, .5, .8) * (1 - sg(gone, 0, .4)), flip = sg(t, 9, 9.700);
+    var nod = io(sg(z, 1.200, 2.700)) * (1 - sg(z, 2.750, 2.900)) + io(sg(t, OFF + .3, ASLEEP)), low = io(sg(z, 3.700, 4.300)), reach = io(sg(z, 4.500, 5.300)) * (1 - io(sg(z, 6, 6.600))), pull = bump(z, 5.500, 6), dark = sg(t, OFF, OFF + .12) * (1 - gone), cap = back(sg(t, OFF + .7, OFF + 1.100)) * (t > OFF + .7 ? 1 : 0) * (1 - gone);
     at(x, s, function () { // lamp and chair back
       if (on) { var g = c.createRadialGradient(37, -62, 4, 26, -36, 62); g.addColorStop(0, 'rgba(255,222,150,.34)'); g.addColorStop(1, 'rgba(255,222,150,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(28, -66); c.lineTo(-26, 0); c.lineTo(66, 0); c.lineTo(47, -66); c.fill() }
-      shade(0, 33); shade(38, 9); ln([38, -1.500, 38, -62], 2.200, C.wood2); ln([31, -1.500, 45, -1.500], 3, C.wood2); c.fillStyle = on ? C.gold : '#b9a77c'; c.beginPath(); c.moveTo(32, -78); c.lineTo(44, -78); c.lineTo(50, -63); c.lineTo(26, -63); c.fill();
+      shade(0, 33); shade(38, 9); ln([38, -1.500, 38, -62], 2.200, C.wood2); ln([31, -1.500, 45, -1.500], 3, C.wood2);
+      ln([30, -64, 29, -47 + pull * 4], .9, C.cream); dot(29, -46 + pull * 4, 1.500, C.cream);
+      c.fillStyle = on ? C.gold : '#b9a77c'; c.beginPath(); c.moveTo(32, -78); c.lineTo(44, -78); c.lineTo(50, -63); c.lineTo(26, -63); c.fill();
       box(-23, -56, 46, 52, 13, '#c97f69');
     });
-    bot({ x: x, up: 10 * k, sit: k > .6, noShade: k > .5, look: 0, ly: have ? 1.100 : 0,
-      L: have ? [mix(-14, -10, have), mix(-13, -22, have)] : null, R: have ? [mix(14, 10, have), mix(-13, -22, have) - 5 * Math.sin(Math.PI * flip)] : null,
+    var eye = startled ? 'wide' : t > ASLEEP - .5 ? 'shut' : z > 2.750 && z < 3.600 ? 'wide' : nod > .7 ? 'shut' : z > 0 ? 'sleepy' : 'open';
+    bot({ x: x, up: 10 * k + (startled || 0), sit: k > .6, noShade: k > .5, look: reach > .3 ? .9 : 0, ly: startled || z > 2.750 && z < 3.600 ? 0 : reach > .3 ? -.7 : have ? 1.100 : 0, eye: eye, nod: nod * 4, head: nod * .16, cap: cap,
+      L: have ? [mix(-14, -10, have), mix(-13, -22, have) + low * 8] : null, R: have ? [mix(mix(14, 10, have), 28, reach), mix(mix(-13, -22, have) + low * 8 - 5 * Math.sin(Math.PI * flip), -35 + pull * 4, reach)] : null,
       front: function () {
-        if (have < .1) return; c.save(); c.translate(0, -20); c.scale(have, have);
+        if (have < .1) return; c.save(); c.translate(0, -20 + low * 7); c.scale(have, have * (1 - low * .45));
         c.fillStyle = C.blue; c.beginPath(); c.moveTo(0, 7); c.lineTo(-14, 4); c.lineTo(-14, -10); c.lineTo(0, -7); c.lineTo(14, -10); c.lineTo(14, 4); c.fill(); ln([0, -7, 0, 7], 1.200, '#6f97ab');
         if (flip > 0 && flip < 1) { var p = mix(12, -12, flip), l = 5 * Math.sin(Math.PI * flip); c.fillStyle = C.white; c.beginPath(); c.moveTo(0, -7); c.lineTo(p, -10 - l); c.lineTo(p, 2 - l); c.lineTo(0, 5); c.fill() } c.restore();
       } });
     at(x, s, function () { box(-29, -27, 11, 25, 5, '#d98f78'); box(18, -27, 11, 25, 5, '#d98f78'); box(-22, -13, 44, 9, 3, '#d98f78'); box(-24, -3, 5, 3, 1, C.wood2); box(19, -3, 5, 3, 1, C.wood2) });
+    if (dark) { c.save(); c.globalCompositeOperation = 'source-atop'; c.globalAlpha = .42 * dark; c.fillStyle = '#1b3026'; c.fillRect(0, -HT, W, HT + 10); c.restore() }
+    if (t > ASLEEP && !hv) for (var i = 0; i < 2; i++) { var u = ((t - ASLEEP) % 12 - i * .9) / 2.600; if (u > 0 && u < 1) txt('z', x + 13 + u * 9 + Math.sin(u * 5) * 2, -72 - u * 20, 9 + u * 4, Math.sin(Math.PI * u) * .55) } // a quiet snore every 12 seconds
   }
   function letter(t) { // 7.4s: the editor has written
     var d = 7.4, x = X(.74) - 65, fall = io(sg(t, .2, 1.500)), open = sg(t, 2, 2.300), ey = mix(-120, -25, fall), sway = Math.sin(t * 5) * 13 * (1 - fall), yes = t > 4.100, out = 1 - sg(t, 6.800, 7.100), tense = t > 2.300 && !yes, i;
@@ -325,11 +295,14 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
   function near(f, o) { return function () { return X(f) + o } }
   // d: length in seconds, s: [from, by] skips a stretch where nothing changes, a and b: where he starts and ends
   var COOK = { f: cook, d: 8.74, s: [2.76, 1.26], a: near(.74, -37), b: near(.74, -37) },
-    WORK = { f: work, d: 8.2, a: near(.36, 0), b: near(.36, 0) }, CLEAN = { f: clean, d: 6, a: near(.36, 0), b: near(.36, 0) },
     SOCCER = { f: soccer, d: 10.8, a: near(.27, 0), b: near(.27, 0), muddy: 1 }, LAUNDRY = { f: laundry, d: 8.4, s: [2.6, 1.6], a: near(.74, -41), b: near(.74, -65) },
     LETTER = { f: letter, d: 7.4, a: near(.74, -65), b: near(.74, -65) };
-  var acts = [null, [COOK], [WORK, CLEAN], [SOCCER, LAUNDRY], [LETTER]]; // null: the breakdance
+  var acts = [null, [COOK], [SOCCER, LAUNDRY], [LETTER]]; // null: the breakdance
   var state = 'hello', t = 0, turn = -1, list = [], n = 0, fresh = true, last = 0, raf = 0;
+  function perform() {
+    turn = (turn + 1) % acts.length; list = acts[turn] || []; n = 0;
+    if (list.length) go('rise'); else startDance();
+  }
   function go(s) { state = s; t = 0; fresh = true }
   function size() {
     W = band.clientWidth; R = Math.min(W, 400); ox = (W - R) / 2; var d = Math.min(window.devicePixelRatio || 1, 2);
@@ -340,6 +313,7 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     size(); ghost = dance > 0;
     if (state === 'hello') { if (hello(t) >= 1) go('sit') }
     else if (state === 'sit') sitting(t, 0);
+    else if (state === 'wake') { sitting(3, 0, .01 + 7 * bump(t, 0, .35)); if (t >= .75) { go('sit'); t = 3; perform() } }
     else if (state === 'rise') { sitting(9, t / .45); if (t >= .45) go('walk') }
     else if (state === 'walk') {
       var prev = list[n - 1], a = prev ? prev.b() : chairX(), b = n < list.length ? list[n].a() : chairX(), D = Math.abs(b - a), u = D < 2 ? 1 : cl(t / Math.min(D / 52, 3.500));
@@ -363,10 +337,9 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
   btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true });
   btn.addEventListener('pointerleave', function () { hover = false });
   btn.addEventListener('click', function () {
-    if (dance || state === 'hello' || state === 'rise' || state === 'sit' && t < .9) return;
+    if (dance || state === 'hello' || state === 'rise' || state === 'wake' || state === 'sit' && t < .9) return;
     if (state !== 'sit') return startDance(); // clicked in the middle of something
-    turn = (turn + 1) % acts.length; list = acts[turn] || []; n = 0;
-    if (list.length) go('rise'); else startDance();
+    if (t > SLEEPY + .5) go('wake'); else { t = 3; perform() }
   });
   function run(on) { if (on && !raf) { last = 0; raf = requestAnimationFrame(frame) } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0 } }
   draw();

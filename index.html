@@ -286,13 +286,11 @@
       if(best)leave(best);
     });
     function leave(p){timers.forEach(clearTimeout);timers=[];p.out=true;go();timers.push(setTimeout(round,260))}
-    // Used by the robot when it works at its computer.
-    c.tapRandom=function(){var o=N.filter(function(p){return !p.out&&p.n.length>2});if(o.length)leave(o[Math.floor(Math.random()*o.length)])};
     var w=0,h=0;addEventListener('resize',function(){if(band.clientWidth!==w||band.clientHeight!==h){w=band.clientWidth;h=band.clientHeight;build()}});
     w=band.clientWidth;h=band.clientHeight;build();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
   })();
   </script>
-  <script src="assets/robot.js?v=7"></script>
+  <script src="assets/robot.js?v=9"></script>
 </body>
 </html>
