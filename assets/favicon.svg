@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <text x="32" y="44" text-anchor="middle"
-        font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace"
-        font-weight="700" font-size="34"
-        fill="#ffffff" letter-spacing="-2">fm</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#42664f"/><path transform="translate(6.54 53.86) scale(0.06650 -0.06650)" fill="#fff" d="M321 103Q223 103 158 132Q93 160 61 213Q29 266 29 337Q29 403 61 454Q92 506 156 535Q220 565 317 565H380V508H320Q273 508 242 487Q211 465 195 426Q180 387 180 332Q180 282 197 243Q214 205 246 183Q278 161 322 161H380V103ZM386 103V161H444Q489 161 520 183Q552 205 569 243Q586 282 586 332Q586 387 570 426Q555 465 524 487Q493 508 446 508H386V565H448Q548 565 611 535Q674 505 705 454Q736 402 736 337Q736 266 704 213Q673 160 608 132Q544 103 444 103ZM231 -17V36L369 51H413L535 36V-17ZM364 606 231 621V675H535V621L402 606ZM310 -17V675H456V-17Z"/></svg>
