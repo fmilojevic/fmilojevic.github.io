@@ -82,6 +82,9 @@
     .band a{color:#b5dcc5}
     .band a:hover{color:#fff}
     .band a:focus-visible{outline-color:#fff}
+    .bot{position:absolute;left:0;bottom:0;width:34px;height:39px;padding:0;border:0;background:none;cursor:pointer;transform:translateX(-60px);-webkit-tap-highlight-color:transparent}
+    .bot svg{display:block;width:100%;height:100%;overflow:visible}
+    .bot:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
     h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
     h2{margin:0;font:600 19px/1.4 var(--serif);color:var(--accent)}
     h3{margin:0;font:600 18px/1.35 var(--serif)}
@@ -138,6 +141,20 @@
       </div>
       <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
     </header>
+    <button class="bot" type="button" aria-label="Say hi to the robot">
+      <svg viewBox="0 0 34 39" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#8fc3a6" stroke-width="3" fill="none"><path data-p="l1" d="M13 29v8h2"/><path data-p="l2" d="M21 29v8h2"/></g>
+        <g data-p="top">
+          <g stroke="#8fc3a6" stroke-width="2.6" fill="none"><path data-p="a1" d="M9 21v6"/><path data-p="a2" d="M25 21v6"/></g>
+          <path d="M17 5V2" stroke="#8fc3a6" stroke-width="1.8"/><circle cx="17" cy="1.6" r="1.9" fill="#f2c879"/>
+          <rect x="10" y="18.5" width="14" height="12" rx="3.5" fill="#a9d8bc"/>
+          <circle cx="17" cy="24.5" r="1.8" fill="#20382c"/>
+          <rect x="6.5" y="4.5" width="21" height="13.5" rx="5" fill="#cfeadb"/>
+          <rect x="9.3" y="7.3" width="15.4" height="7.8" rx="3.6" fill="#20382c"/>
+          <g data-p="eyes" fill="#cfeadb"><ellipse data-p="e1" cx="14" cy="11.2" rx="1.5" ry="1.7"/><ellipse data-p="e2" cx="20" cy="11.2" rx="1.5" ry="1.7"/></g>
+        </g>
+      </svg>
+    </button>
   </div>
   <div class="page">
 
@@ -272,6 +289,51 @@
     var w=0;addEventListener('resize',function(){if(band.clientWidth!==w){w=band.clientWidth;build()}});
     w=band.clientWidth;build();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  })();
+  </script>
+  <script>
+  // Header robot: strolls along the bottom, looks around, waves or jumps when clicked.
+  (function(){
+    var b=document.querySelector('.bot'),band=b.parentNode,P={};
+    b.querySelectorAll('[data-p]').forEach(function(e){P[e.getAttribute('data-p')]=e});
+    var set=function(k,v){P[k].setAttribute('transform',v)};
+    var x=-40,y=0,dir=1,mode='walk',t=0,until=5,ph=0,clock=0,last=0,raf=0,hover=false,trick=0;
+    function to(m,u){mode=m;t=0;until=u}
+    function pose(){
+      var walk=mode==='walk'&&!hover,sw=walk?Math.sin(ph)*24:0,look=dir*2,arm=walk?-sw*.8:0,wave=0;
+      if(hover)look=0;
+      if(mode==='look'&&!hover)look=Math.sin(t*2.6)*2.6;
+      if(mode==='wave'){look=0;wave=-150+Math.sin(t*15)*22}
+      if(mode==='jump'){look=0;wave=-120*Math.sin(Math.PI*t/until)}
+      set('l1','rotate('+sw+' 13 29)');set('l2','rotate('+(-sw)+' 21 29)');
+      set('a1','rotate('+(mode==='jump'?-wave:arm)+' 9 21)');set('a2','rotate('+(wave||-arm)+' 25 21)');
+      set('top','translate(0 '+(walk?-Math.abs(Math.cos(ph))*.9:0)+')');
+      set('eyes','translate('+look+' 0)');
+      var ry=clock%3.7<.13?.3:1.7;P.e1.setAttribute('ry',ry);P.e2.setAttribute('ry',ry);
+      b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    }
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){x=24;dir=0;mode='still';pose();b.disabled=true;b.style.cursor='default';return}
+    function frame(now){
+      var dt=Math.min(.05,(now-(last||now))/1000);last=now;clock+=dt;y=0;
+      var W=band.clientWidth;
+      if(!(hover&&(mode==='walk'||mode==='look')))t+=dt;
+      if(mode==='walk'&&!hover){
+        x+=dir*38*dt;ph+=dt*9;
+        if(dir>0?x>W+8:x<-44){to('away',7)}
+        else if(t>until&&x>20&&x<W-60)to('look',2.4);
+      }else if(mode==='jump'){y=-17*Math.sin(Math.PI*Math.min(1,t/until))}
+      if(mode!=='walk'&&t>=until){
+        if(mode==='away'){dir=-dir;x=dir>0?-42:W+6}
+        y=0;to('walk',4+Math.random()*6);
+      }
+      pose();raf=requestAnimationFrame(frame);
+    }
+    b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hover=true});
+    b.addEventListener('pointerleave',function(){hover=false});
+    b.addEventListener('click',function(){if(mode==='wave'||mode==='jump'||mode==='away')return;trick++%2?to('jump',.6):to('wave',1.7)});
+    function run(on){if(on&&!raf){last=0;raf=requestAnimationFrame(frame)}else if(!on&&raf){cancelAnimationFrame(raf);raf=0}}
+    pose();
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){run(e[e.length-1].isIntersecting)}).observe(band);else run(true);
   })();
   </script>
 </body>
