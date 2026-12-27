@@ -64,104 +64,73 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
 
   <style>
-    :root{--ink:#1c211e;--accent:#42664f;--accent-dark:#2c4636;--sub:#5f6963;--rule:#d9dfdb;--serif:"Source Serif 4","Source Serif 4 Variable",Georgia,serif}
+    :root{--ink:#1a1a1a;--sub:#555;--link:#1f4b87;--rule:#ddd}
     *{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%}
-    body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-    a{color:var(--accent);text-decoration:none}
-    a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
-    a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-    .page{max-width:920px;margin:0 auto;padding:0 32px 48px}
-    .band{position:relative;overflow:hidden;background:#2e483b;color:#eef4f0}
-    .band canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-    .intro{position:relative;max-width:920px;margin:0 auto;padding:48px 32px 150px;display:grid;grid-template-columns:minmax(0,560px) 190px;justify-content:space-between;align-items:center;pointer-events:none}
-    .intro a,.intro p,.intro h1{pointer-events:auto}
-    .band a{color:#b5dcc5}
-    .band a:hover{color:#fff}
-    .band a:focus-visible{outline-color:#fff}
-    .band canvas#day{top:auto;bottom:0;height:136px;pointer-events:none}
-    /* Quieter network behind the robot's floor. */
-    #net{-webkit-mask-image:linear-gradient(#000 calc(100% - 130px),rgba(0,0,0,.3) calc(100% - 85px));mask-image:linear-gradient(#000 calc(100% - 130px),rgba(0,0,0,.3) calc(100% - 85px))}
-    .bot{position:absolute;left:0;bottom:0;width:48px;height:70px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-    .bot:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
-    h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
-    h2{margin:0;font:600 19px/1.4 var(--serif);color:var(--accent)}
-    h3{margin:0;font:600 18px/1.35 var(--serif)}
-    h3 a{color:var(--ink)}
-    h3 a:hover{color:var(--accent)}
-    .headshot{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
-    .intro p{margin:0 0 12px}
-    .contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
-    .contact a{display:inline-flex;align-items:center;gap:6px}
-    .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .ic.solid{fill:currentColor;stroke:none}
-    section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 36px;margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
-    #working-papers{border-top:0;margin-top:20px}
-    .paper+.paper{margin-top:30px}
-    .paper p{margin:0}
-    .paper .authors,.paper .venue{color:var(--sub)}
-    .paper .authors{margin-top:4px}
+    body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Source Serif 4","Source Serif 4 Variable",Georgia,"Times New Roman",serif}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline;text-underline-offset:2px}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+    .page{max-width:1000px;margin:0 auto;padding:52px 36px 40px}
+    .intro{display:grid;grid-template-columns:170px minmax(0,1fr);gap:40px;align-items:start}
+    .headshot{display:block;width:100%;height:auto;aspect-ratio:1}
+    h1{margin:0 0 10px;font-size:30px;font-weight:600;line-height:1.2}
+    h2{margin:0 0 16px;font-size:20px;font-weight:600;line-height:1.3}
+    h3{margin:0;font-size:16px;font-weight:600;line-height:1.4}
+    h3 a{color:inherit}
+    p{margin:0}
+    .intro p{margin:0 0 10px;max-width:66ch}
+    .contact{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:14px}
+    main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)}
+    #working-papers{grid-row:1 / span 2}
+    #policy{margin-top:34px}
+    main{grid-template-rows:auto 1fr}
+    .paper+.paper{margin-top:22px}
     .authors a{color:inherit}
-    .venue em,.venue strong{font-weight:600;color:var(--ink)}
-    .links{display:flex;align-items:baseline;font-size:14px;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
-    .links>a,summary{color:var(--accent);font-weight:500;font-size:14px}
-    details[open]{flex-basis:100%}
-    summary{cursor:pointer;list-style:none;display:block;width:max-content}
+    .venue em,.venue strong{font-weight:600}
+    .links{display:flex;flex-wrap:wrap;gap:0 10px;font-size:15px}
+    .links>a::before,summary::before{content:"["}
+    .links>a::after,summary::after{content:"]"}
+    details[open],details[open]::details-content{display:contents}
+    details[open] .abstract{flex-basis:100%;order:1}
+    summary{color:var(--link);cursor:pointer;list-style:none;width:max-content}
     summary::-webkit-details-marker{display:none}
-    summary:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
-    .abstract{font-size:15px;margin:8px 0 10px;max-width:68ch}
-    .paper .press{margin-top:4px;color:var(--sub);font-size:14px}
-    footer{margin-top:44px;color:var(--sub);font-size:13px}
-    @media (max-width:760px){
-      .page{padding:0 20px 40px}
-      .intro{grid-template-columns:minmax(0,1fr);padding:36px 20px 150px;gap:26px}
-      .headshot{width:150px;grid-row:1;justify-self:center}
-      h1{font-size:34px}
-      section{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
+    summary:hover{text-decoration:underline;text-underline-offset:2px}
+    .abstract{margin:4px 0 8px;font-size:15px}
+    .press{color:var(--sub);font-size:15px}
+    footer{margin-top:40px;color:var(--sub);font-size:14px}
+    @media (max-width:800px){
+      .page{padding:28px 20px 36px}
+      main{display:block}
+      section+section{margin-top:34px}
+    }
+    @media (max-width:560px){
+      .intro{grid-template-columns:minmax(0,1fr);gap:18px}
+      .headshot{width:140px}
       .links>a,summary,.contact a{padding:3px 0}
     }
-    /* Wide screens: green panel on the left, papers on the right. */
-    @media (min-width:900px){
-      body{display:grid;grid-template-columns:clamp(320px,27vw,400px) minmax(0,1fr);align-items:start}
-      .band{position:sticky;top:0;height:100vh}
-      .intro{grid-template-columns:minmax(0,1fr);max-width:none;padding:36px 34px 130px;gap:22px;font-size:14px}
-      .headshot{width:160px;grid-row:1;justify-self:center}
-      h1{font-size:32px;margin-bottom:12px}
-      .contact{gap:6px 16px;margin-top:16px}
-      .page{max-width:900px;margin:0;padding:44px 60px 48px}
-      section{display:block;margin-top:34px;padding-top:26px}
-      #working-papers{margin-top:0;padding-top:0}
-      h2{font-size:24px;line-height:1.3;margin-bottom:18px}
-      .paper+.paper{margin-top:26px}
-    }
-    @media (min-width:900px) and (max-height:720px){.band{position:relative;height:100%;min-height:720px}}
   </style>
 </head>
 <body>
-  <div class="band">
-    <canvas id="net" aria-hidden="true"></canvas>
-    <header class="intro" id="about">
-      <div>
-      <h1>Filip Milojević</h1>
-      <p>I study how digital technologies, from social media platforms to AI systems, shape human behavior and markets. My work has applications to industrial organization, public policy, and development.</p>
-      <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago.</p>
-      <div class="contact">
-        <a href="mailto:fmiloje@mit.edu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>fmiloje@mit.edu</a>
-        <a href="files/CV_Filip_M.pdf?v=4" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>CV</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=UQQfJKcAAAAJ" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9.5 12 15l10.5-5.5zM6 12v5c3 2.7 9 2.7 12 0v-5"/></svg>Google Scholar</a>
-        <a href="https://github.com/fmilojevic" target="_blank" rel="noopener"><svg class="ic solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.4 7.86 10.94.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.18a11.2 11.2 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.11 0 4.43-2.69 5.41-5.25 5.69.41.35.77 1.04.77 2.1 0 1.52-.01 2.75-.01 3.13 0 .31.21.68.8.56A10.98 10.98 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/filip-milojević-81557b228/" target="_blank" rel="noopener"><svg class="ic solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.82v1.71h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.2c0-1.24-.02-2.83-1.73-2.83-1.74 0-2.01 1.36-2.01 2.74V21h-4V9Z"/></svg>LinkedIn</a>
-      </div>
-      </div>
-      <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
-    </header>
-    <canvas id="day" aria-hidden="true"></canvas>
-    <button class="bot" type="button" aria-label="Say hi to the robot"></button>
-  </div>
   <div class="page">
+    <header class="intro" id="about">
+      <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
+      <div>
+        <h1>Filip Milojević</h1>
+        <p>I study how digital technologies, from social media platforms to AI systems, shape human behavior and markets. My work has applications to industrial organization, public policy, and development.</p>
+        <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago.</p>
+        <div class="contact">
+        <a href="mailto:fmiloje@mit.edu">fmiloje@mit.edu</a>
+        <a href="files/CV_Filip_M.pdf?v=4" target="_blank" rel="noopener">CV</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=UQQfJKcAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/fmilojevic" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/filip-milojević-81557b228/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      </div>
+    </header>
 
     <main id="top">
       <section id="working-papers">
@@ -172,6 +141,7 @@
           <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue"><strong>NBER Working Paper #35870</strong>, 2026</p>
           <div class="links">
+            <a href="https://www.nber.org/system/files/working_papers/w35870/w35870.pdf" target="_blank" rel="noopener">Paper</a>
             <details><summary>Abstract</summary><div class="abstract"><p>Several countries are adopting social media bans for teenagers, yet early evidence suggests limited adherence to the age-based restrictions. Such bans ask platforms to remove profitable customers and teens to give up access to their online social networks. We study an alternative regulatory regime in which platforms remain liable for teens on the adult tier but may offer a <em>safe tier</em> that removes restricted features, such as algorithmic feeds, while preserving interactions with their relevant network. Provision of the safe tier and enforcement are complementary: teens can adhere without giving up access to their network, and platforms can retain displaced adult-tier users as lower-margin customers. This policy design makes the teen decision to avoid the adult tier less dependent on peer dynamics and increases teen welfare for a relevant range of regulatory penalties.</p></div></details>
           </div>
         </article>
@@ -180,6 +150,7 @@
           <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://eml.berkeley.edu/~bhandel/" target="_blank" rel="noopener">Benjamin Handel</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></p>
           <p class="venue"><strong>NBER Working Paper #35279</strong>, 2026</p>
           <div class="links">
+            <a href="https://www.nber.org/system/files/working_papers/w35279/w35279.pdf" target="_blank" rel="noopener">Paper</a>
             <details><summary>Abstract</summary><div class="abstract"><p>We review an emerging literature on how non-user externalities—the benefits or harms that product adoption imposes differentially on non-users versus users—shape market outcomes. We first present a unified framework that distinguishes non-user externalities from network effects and classic externalities, such as pollution. A key distinction is that those harmed by classic externalities cannot mitigate harm by joining the externality-producing activity, whereas those harmed by negative non-user externalities can—simply by becoming users. This can expand the harm borne by remaining non-users, generating cascade dynamics that can culminate in product market traps: situations in which individuals would prefer the product not to exist, yet nonetheless choose to adopt it rather than remaining non-users. Using new survey evidence covering 25 product markets, we document that negative non-user externalities are pervasive, that the mechanisms behind them differ systematically across products, and that they generate adoption pressure on non-users. We then discuss how non-user externalities affect welfare analysis, firms' strategic incentives, and market structure. We conclude by discussing policy responses, including design regulation and collective coordination mechanisms.</p></div></details>
             <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Externalities_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
           </div>
@@ -189,6 +160,7 @@
           <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue"><strong>NBER Working Paper #33642</strong>, 2025</p>
           <div class="links">
+            <a href="https://www.nber.org/system/files/working_papers/w33642/w33642.pdf" target="_blank" rel="noopener">Paper</a>
             <details><summary>Abstract</summary><div class="abstract"><p>Firms can increase the demand for their products and consolidate their market power by increasing their users' utility but also by strategically creating negative externalities for competing products' users. We study this mechanism in the smartphone market, analyzing Apple's strategy of marking messages to Android users with distinctive "green bubbles." In surveys with U.S. college students, we show that green bubbles are widely stigmatized and that a majority of both iPhone and Android users would prefer they were removed. An incentivized deactivation experiment reveals that iPhone users require substantial compensation to have their messages appear as green bubbles on other iPhones. Exploiting uncertainty around the DOJ case against Apple, we show that removing green bubbles shifts choices from iPhone to Android. Finally, we document the prevalence of non-user externalities and analyze their implications across a variety of product features.</p></div></details>
             <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Online_Appendix.pdf" target="_blank" rel="noopener">Online appendix</a>
             <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
@@ -206,6 +178,7 @@
           <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://matthewgentzkow.com" target="_blank" rel="noopener">Matthew Gentzkow</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue"><em>Review of Economic Studies</em>, forthcoming</p>
           <div class="links">
+            <a href="https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag099/8795233" target="_blank" rel="noopener">Paper</a>
             <details><summary>Abstract</summary><div class="abstract"><p>Market definition is challenging in settings with network effects, where substitution patterns depend on changes in network size. We study these effects in the context of social media. We conduct an incentivized experiment comparing substitution in response to a proposed U.S. TikTok ban, in which all users simultaneously leave the app, with substitution when only a single user deactivates. We find substantially higher valuations of alternative social apps under a collective TikTok ban than under an individual TikTok deactivation. Mechanism evidence shows that both anticipated content-supply shifts and social coordination partly explain the wedge, with the relative importance of each channel varying across platforms. We then show that a collective time limit challenge, where peers jointly reduce TikTok and Instagram use, leads to more time spent on alternative social apps than has been observed in prior individual deactivation experiments. Together, our results suggest that individual-level substitution estimates can be an unreliable guide to market definition for network goods.</p></div></details>
             <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Measuring_Markets_for_Network_Goods_Online_Appendix.pdf" target="_blank" rel="noopener">Online appendix</a>
             <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Measuring_Markets_for_Network_Goods_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
@@ -223,74 +196,16 @@
           <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://angeladuckworth.com" target="_blank" rel="noopener">Angela Duckworth</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></p>
           <p class="venue"><strong>NBER Working Paper #35162</strong>, 2026</p>
           <div class="links">
+            <a href="https://www.nber.org/papers/w35162" target="_blank" rel="noopener">Paper</a>
             <details><summary>Abstract</summary><div class="abstract"><p>What limits the effectiveness of social media bans? When access restrictions can be circumvented, their success may depend on the social incentives to adhere, since leaving a platform is costly when peers remain. We examine this coordination problem in Australia, which in December 2025 became the first country to ban under-16s from major social media platforms. Surveying Australian teenagers four months after implementation, we found that approximately 25% of 14–15-year-olds adhered to the ban. Yet teenagers reported requiring two out of three peers to adhere before adhering themselves, and those adhering were perceived to be less popular. These findings suggest that adherence may be difficult to sustain when it is below the level needed to make it socially attractive. Consistent with this mechanism, adherence fell to about 5% two months later. Our results highlight a limit of bans: formal rules may struggle to change behavior when social forces favor non-adherence. Policies seeking to reduce teenage social media use may therefore need to address social norms alongside platform and user incentives.</p></div></details>
           </div>
           <p class="press">Featured in <a href="https://www.nytimes.com/2026/05/08/opinion/social-media-teens-phones-australia-solutions.html" target="_blank" rel="noopener">The New York Times</a>, <a href="https://www.faz.net/aktuell/wirtschaft/wirtschaftswissen/social-media-verbot-in-australien-die-coolen-bleiben-online-accg-200822182.html" target="_blank" rel="noopener">Frankfurter Allgemeine Zeitung</a> (op-ed), <a href="https://marginalrevolution.com/marginalrevolution/2026/05/the-social-media-ban-in-australia-how-is-it-going.html" target="_blank" rel="noopener">Marginal Revolution</a>, <a href="https://bfi.uchicago.edu/insights/but-the-cool-kids-are-still-online-behind-australias-failed-social-media-ban/?occurrence_id=0" target="_blank" rel="noopener">The Pie Podcast</a>, <a href="https://www.cato.org/research-briefs-economic-policy/australias-social-media-ban-did-not-change-norms" target="_blank" rel="noopener">Cato Institute</a></p>
         </article>
         </div>
       </section>
-
-      <footer>Last updated <time datetime="2026-12-27">Dec 27, 2026</time></footer>
     </main>
+
+    <footer>Last updated <time datetime="2026-12-27">Dec 27, 2026</time></footer>
   </div>
-  <script>
-  // Header network: every user leaves once enough of their neighbours have left.
-  (function(){
-    var c=document.getElementById('net'),x=c.getContext('2d'),band=c.parentNode;
-    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var N=[],E=[],W,H,timers=[],raf=0;
-    function box(e,p){var r=e.getBoundingClientRect(),o=band.getBoundingClientRect();return {l:r.left-o.left-p,t:r.top-o.top-p,r:r.right-o.left+p,b:r.bottom-o.top+p}}
-    function build(){
-      timers.forEach(clearTimeout);timers=[];
-      W=band.clientWidth;H=band.clientHeight;var d=Math.min(devicePixelRatio||1,2);
-      c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-      var seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
-      var top=Math.max(box(band.querySelector('.intro>div'),18).b,box(band.querySelector('.headshot'),18).b);
-      N=[];E=[];var g=W<760?44:56;
-      for(var i=0;i*g<W+g;i++)for(var j=0;j*g<H+g;j++){
-        var p={x:(i+.1+.8*rnd())*g,y:(j+.1+.8*rnd())*g,s:2.4+2*rnd(),th:.12+.5*rnd(),a:1,out:false,n:[]};
-        if(p.x<6||p.x>W-6||p.y>H-10||p.y<top)continue;
-        N.push(p);
-      }
-      var link=function(p,q){E.push([p,q]);p.n.push(q);q.n.push(p)};
-      N.forEach(function(p,i){
-        for(var j=i+1;j<N.length;j++)if(Math.hypot(p.x-N[j].x,p.y-N[j].y)<g*1.3)link(p,N[j]);
-      });
-      // Drop stray dots that belong to no real cluster.
-      N=N.filter(function(p){var seen=[p];for(var i=0;i<seen.length&&seen.length<5;i++){seen[i].n.forEach(function(q){if(seen.indexOf(q)<0)seen.push(q)})}return seen.length>=5});
-      E=E.filter(function(e){return N.indexOf(e[0])>=0});
-      draw();
-    }
-    function draw(){
-      x.clearRect(0,0,W,H);
-      E.forEach(function(e){x.globalAlpha=.08+.34*Math.min(e[0].a,e[1].a);x.strokeStyle='#8fc3a6';x.lineWidth=1;x.beginPath();x.moveTo(e[0].x,e[0].y);x.lineTo(e[1].x,e[1].y);x.stroke()});
-      N.forEach(function(p){
-        x.globalAlpha=1;x.fillStyle='#2e483b';x.strokeStyle='#6f9a82';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();x.stroke();
-        x.globalAlpha=p.a;x.fillStyle='#a9d8bc';x.beginPath();x.arc(p.x,p.y,p.s+.5,0,7);x.fill()});
-      x.globalAlpha=1;
-    }
-    function tick(){
-      var busy=false;
-      N.forEach(function(p){var t=p.out?0:1;if(p.a!==t){p.a=still||Math.abs(p.a-t)<.03?t:p.a+(t-p.a)*.16;busy=true}});
-      draw();raf=busy?requestAnimationFrame(tick):0;
-    }
-    function go(){if(!raf)raf=requestAnimationFrame(tick)}
-    function round(){
-      var next=N.filter(function(p){return !p.out&&p.n.length&&p.n.filter(function(q){return q.out}).length/p.n.length>=p.th});
-      next.forEach(function(p){p.out=true});go();
-      timers.push(next.length?setTimeout(round,260):setTimeout(function(){N.forEach(function(p){p.out=false});go()},3500));
-    }
-    c.addEventListener('click',function(ev){
-      var o=c.getBoundingClientRect(),mx=ev.clientX-o.left,my=ev.clientY-o.top,best=null,bd=40;
-      N.forEach(function(p){var d=Math.hypot(p.x-mx,p.y-my);if(d<bd&&!p.out){bd=d;best=p}});
-      if(best)leave(best);
-    });
-    function leave(p){timers.forEach(clearTimeout);timers=[];p.out=true;go();timers.push(setTimeout(round,260))}
-    var w=0,h=0;addEventListener('resize',function(){if(band.clientWidth!==w||band.clientHeight!==h){w=band.clientWidth;h=band.clientHeight;build()}});
-    w=band.clientWidth;h=band.clientHeight;build();
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
-  })();
-  </script>
-  <script src="assets/robot.js?v=9"></script>
 </body>
 </html>
