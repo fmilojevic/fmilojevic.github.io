@@ -74,20 +74,28 @@
     a{color:var(--accent);text-decoration:none}
     a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
     a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-    .page{max-width:920px;margin:0 auto;padding:56px 32px 48px}
-    .intro{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px 56px;align-items:start}
+    .page{max-width:920px;margin:0 auto;padding:0 32px 48px}
+    .band{position:relative;overflow:hidden;background:#20382c;color:#eef4f0}
+    .band canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+    .intro{position:relative;max-width:920px;margin:0 auto;padding:52px 32px 46px;display:grid;grid-template-columns:minmax(0,560px) 190px;justify-content:space-between;align-items:center;pointer-events:none}
+    .intro a,.intro p,.intro h1{pointer-events:auto}
+    .band a{color:#b5dcc5}
+    .band a:hover{color:#fff}
+    .band a:focus-visible{outline-color:#fff}
+    .hint{position:absolute;right:20px;bottom:10px;margin:0;font-size:12px;color:#a9c4b5;pointer-events:none}
     h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
     h2{margin:0;font:600 19px/1.4 var(--serif);color:var(--accent)}
     h3{margin:0;font:600 18px/1.35 var(--serif)}
     h3 a{color:var(--ink)}
     h3 a:hover{color:var(--accent)}
-    .headshot{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
+    .headshot{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #20382c,0 0 0 6px #8fc3a6}
     .intro p{margin:0 0 12px}
-    .contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px}
+    .contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
     .contact a{display:inline-flex;align-items:center;gap:6px}
     .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ic.solid{fill:currentColor;stroke:none}
     section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 36px;margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
+    #working-papers{border-top:0;margin-top:20px}
     .paper+.paper{margin-top:30px}
     .paper p{margin:0}
     .paper .authors,.paper .venue{color:var(--sub)}
@@ -103,9 +111,10 @@
     .paper .press{margin-top:4px;color:var(--sub);font-size:14px}
     footer{margin-top:44px;color:var(--sub);font-size:13px}
     @media (max-width:760px){
-      .page{padding:28px 20px 40px}
-      .intro{grid-template-columns:minmax(0,1fr)}
-      .headshot{width:150px;grid-row:1}
+      .page{padding:0 20px 40px}
+      .intro{grid-template-columns:minmax(0,1fr);padding:44px 20px 40px;gap:40px}
+      .headshot{width:150px;grid-row:1;justify-self:center}
+      .hint{top:8px;bottom:auto;right:14px}
       h1{font-size:34px}
       section{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
       .links>a,summary,.contact a{padding:3px 0}
@@ -113,7 +122,8 @@
   </style>
 </head>
 <body>
-  <div class="page">
+  <div class="band">
+    <canvas id="net" aria-hidden="true"></canvas>
     <header class="intro" id="about">
       <div>
       <h1>Filip Milojević</h1>
@@ -129,6 +139,9 @@
       </div>
       <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
     </header>
+    <p class="hint" aria-hidden="true">Each dot is a user. Click one to make it leave.</p>
+  </div>
+  <div class="page">
 
     <main id="top">
       <section id="working-papers">
@@ -200,5 +213,68 @@
       <footer>Last updated <time datetime="2026-12-27">Dec 27, 2026</time></footer>
     </main>
   </div>
+  <script>
+  // Header network: every user leaves once enough of their neighbours have left.
+  (function(){
+    var c=document.getElementById('net'),x=c.getContext('2d'),band=c.parentNode;
+    var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var N=[],E=[],hub,W,H,timers=[],raf=0;
+    function box(e,p){var r=e.getBoundingClientRect(),o=band.getBoundingClientRect();return {l:r.left-o.left-p,t:r.top-o.top-p,r:r.right-o.left+p,b:r.bottom-o.top+p}}
+    function build(){
+      timers.forEach(clearTimeout);timers=[];
+      W=band.clientWidth;H=band.clientHeight;var d=Math.min(devicePixelRatio||1,2);
+      c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+      var seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+      var text=box(band.querySelector('.intro>div'),20),hint=box(band.querySelector('.hint'),7),im=box(band.querySelector('.headshot'),0);
+      hub={x:(im.l+im.r)/2,y:(im.t+im.b)/2,r:(im.r-im.l)/2+6,a:1,out:false,n:[],hub:true};
+      var inside=function(p,b){return p.x>b.l&&p.x<b.r&&p.y>b.t&&p.y<b.b};
+      N=[];E=[];var g=W<760?44:56;
+      for(var i=0;i*g<W+g;i++)for(var j=0;j*g<H+g;j++){
+        var p={x:(i+.1+.8*rnd())*g,y:(j+.1+.8*rnd())*g,s:2.4+2*rnd(),th:.12+.5*rnd(),a:1,out:false,n:[]};
+        if(p.x>W-6||p.y>H-6||p.y<6||inside(p,text)||inside(p,hint)||Math.hypot(p.x-hub.x,p.y-hub.y)<hub.r+16)continue;
+        N.push(p);
+      }
+      var link=function(p,q){for(var k=1;k<12;k++){var m={x:p.x+(q.x-p.x)*k/12,y:p.y+(q.y-p.y)*k/12};if(inside(m,text)||inside(m,hint))return;
+        if(!q.hub&&Math.hypot(m.x-hub.x,m.y-hub.y)<hub.r+4)return}
+        E.push([p,q]);p.n.push(q);q.n.push(p)};
+      N.forEach(function(p,i){
+        for(var j=i+1;j<N.length;j++)if(Math.hypot(p.x-N[j].x,p.y-N[j].y)<g*1.3)link(p,N[j]);
+        if(Math.hypot(p.x-hub.x,p.y-hub.y)<hub.r+g*.95)link(p,hub);
+      });
+      // Drop stray dots that belong to no real cluster.
+      N=N.filter(function(p){var seen=[p];for(var i=0;i<seen.length&&seen.length<5;i++){if(seen[i].hub)return true;seen[i].n.forEach(function(q){if(seen.indexOf(q)<0)seen.push(q)})}return seen.length>=5||seen.indexOf(hub)>=0});
+      E=E.filter(function(e){return N.indexOf(e[0])>=0});
+      draw();
+    }
+    function draw(){
+      x.clearRect(0,0,W,H);
+      E.forEach(function(e){x.globalAlpha=.08+.34*Math.min(e[0].a,e[1].a);x.strokeStyle='#8fc3a6';x.lineWidth=1;x.beginPath();x.moveTo(e[0].x,e[0].y);x.lineTo(e[1].x,e[1].y);x.stroke()});
+      N.forEach(function(p){
+        x.globalAlpha=1;x.fillStyle='#20382c';x.strokeStyle='#6f9a82';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();x.stroke();
+        x.globalAlpha=p.a;x.fillStyle='#a9d8bc';x.beginPath();x.arc(p.x,p.y,p.s+.5,0,7);x.fill()});
+      x.globalAlpha=1;
+    }
+    function tick(){
+      var busy=false;
+      N.forEach(function(p){var t=p.out?0:1;if(p.a!==t){p.a=still||Math.abs(p.a-t)<.03?t:p.a+(t-p.a)*.16;busy=true}});
+      draw();raf=busy?requestAnimationFrame(tick):0;
+    }
+    function go(){if(!raf)raf=requestAnimationFrame(tick)}
+    function round(){
+      var next=N.filter(function(p){return !p.out&&p.n.length&&p.n.filter(function(q){return q.out}).length/p.n.length>=p.th});
+      next.forEach(function(p){p.out=true});go();
+      timers.push(next.length?setTimeout(round,260):setTimeout(function(){N.forEach(function(p){p.out=false});go()},3500));
+    }
+    c.addEventListener('click',function(ev){
+      var o=c.getBoundingClientRect(),mx=ev.clientX-o.left,my=ev.clientY-o.top,best=null,bd=40;
+      N.forEach(function(p){var d=Math.hypot(p.x-mx,p.y-my);if(d<bd&&!p.out){bd=d;best=p}});
+      if(!best)return;
+      timers.forEach(clearTimeout);timers=[];best.out=true;go();timers.push(setTimeout(round,260));
+    });
+    var w=0;addEventListener('resize',function(){if(band.clientWidth!==w){w=band.clientWidth;build()}});
+    w=band.clientWidth;build();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  })();
+  </script>
 </body>
 </html>
