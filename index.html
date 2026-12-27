@@ -82,7 +82,6 @@
     .band a{color:#b5dcc5}
     .band a:hover{color:#fff}
     .band a:focus-visible{outline-color:#fff}
-    .hint{position:absolute;right:20px;bottom:10px;margin:0;font-size:12px;color:#a9c4b5;pointer-events:none}
     h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
     h2{margin:0;font:600 19px/1.4 var(--serif);color:var(--accent)}
     h3{margin:0;font:600 18px/1.35 var(--serif)}
@@ -114,7 +113,6 @@
       .page{padding:0 20px 40px}
       .intro{grid-template-columns:minmax(0,1fr);padding:44px 20px 40px;gap:40px}
       .headshot{width:150px;grid-row:1;justify-self:center}
-      .hint{top:8px;bottom:auto;right:14px}
       h1{font-size:34px}
       section{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
       .links>a,summary,.contact a{padding:3px 0}
@@ -128,7 +126,7 @@
       <div>
       <h1>Filip Milojević</h1>
       <p>I study how digital platforms and machine intelligence interact with human behavior and decisions, with applications to industrial organization, public policy, and development.</p>
-      <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago and studied at LSE and LMU Munich.</p>
+      <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago.</p>
       <div class="contact">
         <a href="mailto:fmiloje@mit.edu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>fmiloje@mit.edu</a>
         <a href="files/CV_Filip_M.pdf?v=4" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>CV</a>
@@ -139,7 +137,6 @@
       </div>
       <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
     </header>
-    <p class="hint" aria-hidden="true">Each dot is a user. Click one to make it leave.</p>
   </div>
   <div class="page">
 
@@ -225,16 +222,16 @@
       W=band.clientWidth;H=band.clientHeight;var d=Math.min(devicePixelRatio||1,2);
       c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
       var seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
-      var text=box(band.querySelector('.intro>div'),20),hint=box(band.querySelector('.hint'),7),im=box(band.querySelector('.headshot'),0);
+      var text=box(band.querySelector('.intro>div'),20),im=box(band.querySelector('.headshot'),0);
       hub={x:(im.l+im.r)/2,y:(im.t+im.b)/2,r:(im.r-im.l)/2+6,a:1,out:false,n:[],hub:true};
       var inside=function(p,b){return p.x>b.l&&p.x<b.r&&p.y>b.t&&p.y<b.b};
       N=[];E=[];var g=W<760?44:56;
       for(var i=0;i*g<W+g;i++)for(var j=0;j*g<H+g;j++){
         var p={x:(i+.1+.8*rnd())*g,y:(j+.1+.8*rnd())*g,s:2.4+2*rnd(),th:.12+.5*rnd(),a:1,out:false,n:[]};
-        if(p.x>W-6||p.y>H-6||p.y<6||inside(p,text)||inside(p,hint)||Math.hypot(p.x-hub.x,p.y-hub.y)<hub.r+16)continue;
+        if(p.x>W-6||p.y>H-6||p.y<6||inside(p,text)||Math.hypot(p.x-hub.x,p.y-hub.y)<hub.r+16)continue;
         N.push(p);
       }
-      var link=function(p,q){for(var k=1;k<12;k++){var m={x:p.x+(q.x-p.x)*k/12,y:p.y+(q.y-p.y)*k/12};if(inside(m,text)||inside(m,hint))return;
+      var link=function(p,q){for(var k=1;k<12;k++){var m={x:p.x+(q.x-p.x)*k/12,y:p.y+(q.y-p.y)*k/12};if(inside(m,text))return;
         if(!q.hub&&Math.hypot(m.x-hub.x,m.y-hub.y)<hub.r+4)return}
         E.push([p,q]);p.n.push(q);q.n.push(p)};
       N.forEach(function(p,i){
