@@ -64,57 +64,62 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 
   <style>
-    :root{--link:#0b69c7;--sub:#667085;--rule:#808080}
+    :root{--ink:#1c211e;--accent:#42664f;--accent-dark:#2c4636;--sub:#5f6963;--rule:#d9dfdb;--serif:"Source Serif 4","Source Serif 4 Variable",Georgia,serif}
     *{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%}
-    body{margin:0;background:#fff;color:#000;font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-    a{color:var(--link);text-decoration:none}
-    a:hover{text-decoration:underline}
-    a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-    .page{max-width:1020px;margin:0 auto;padding:34px 40px 48px;display:grid;grid-template-columns:226px minmax(0,1fr);gap:56px;align-items:start}
-    h1{margin:0 0 20px;font-size:32px;font-weight:400;line-height:1.25;letter-spacing:-.01em}
-    h2{margin:0 0 18px;font-size:21px;font-weight:400;line-height:1.5}
-    h3{display:inline;margin:0;font-size:inherit;font-weight:400}
-    .headshot{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px}
-    .side p{margin:14px 0}
-    .contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
-    .contact a,.links>a,summary{color:var(--sub);display:inline-flex;align-items:center;gap:5px}
-    .contact a:hover,.links>a:hover,summary:hover{color:#000}
-    .ic{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+    .page{max-width:920px;margin:0 auto;padding:56px 32px 48px}
+    .intro{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px 56px;align-items:start}
+    h1{margin:0 0 18px;font:600 40px/1.15 var(--serif);letter-spacing:-.015em}
+    h2{margin:0;font:600 19px/1.4 var(--serif);color:var(--accent)}
+    h3{margin:0;font:600 18px/1.35 var(--serif)}
+    h3 a{color:var(--ink)}
+    h3 a:hover{color:var(--accent)}
+    .headshot{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%}
+    .intro p{margin:0 0 12px}
+    .contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px}
+    .contact a{display:inline-flex;align-items:center;gap:6px}
+    .ic{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .ic.solid{fill:currentColor;stroke:none}
-    section+section{margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
-    .paper+.paper{margin-top:26px}
+    section{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 36px;margin-top:44px;padding-top:24px;border-top:1px solid var(--rule)}
+    .paper+.paper{margin-top:30px}
     .paper p{margin:0}
-    .links{display:flex;flex-wrap:wrap;gap:4px 34px;margin:4px 0 0 30px}
+    .paper .authors,.paper .venue{color:var(--sub)}
+    .paper .authors{margin-top:4px}
+    .authors a{color:inherit}
+    .links{display:flex;align-items:baseline;font-size:14px;flex-wrap:wrap;gap:4px 22px;margin-top:6px}
+    .links>a,summary{color:var(--accent);font-weight:500;font-size:14px}
     details[open]{flex-basis:100%}
-    summary{cursor:pointer;list-style:none}
+    summary{cursor:pointer;list-style:none;display:block;width:max-content}
     summary::-webkit-details-marker{display:none}
-    summary::before{content:"+";width:9px;text-align:center}
-    details[open] summary::before{content:"\2212"}
-    .abstract{margin:8px 0 6px;max-width:68ch}
-    .paper .press{margin:4px 0 0 30px;color:var(--sub)}
-    footer{margin-top:36px;color:var(--sub);font-size:12px}
+    summary:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+    .abstract{font-size:15px;margin:8px 0 10px;max-width:68ch}
+    .paper .press{margin-top:4px;color:var(--sub);font-size:14px}
+    footer{margin-top:44px;color:var(--sub);font-size:13px}
     @media (max-width:760px){
-      .page{grid-template-columns:minmax(0,1fr);gap:36px;padding:24px 20px 40px}
-      .headshot{width:226px}
-      .links,.paper .press{margin-left:14px}
-      .links{gap:6px 22px}
+      .page{padding:28px 20px 40px}
+      .intro{grid-template-columns:minmax(0,1fr)}
+      .headshot{width:150px;grid-row:1}
+      h1{font-size:34px}
+      section{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
       .links>a,summary,.contact a{padding:3px 0}
     }
-    @media print{details:not([open]){display:none}}
   </style>
 </head>
 <body>
   <div class="page">
-    <aside class="side" id="about">
+    <header class="intro" id="about">
+      <div>
       <h1>Filip Milojević</h1>
-      <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
-      <p>I study how digital platforms and machine intelligence interact with human behavior and decisions. My work has applications to industrial organization, public policy, and development.</p>
-      <p>I am a first-year PhD student and ERP Graduate Research Fellow (2026/27) at the <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Department of Economics</a>. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago. I obtained my MSc in Econometrics and Mathematical Economics from LSE and a BSc in Economics from LMU Munich.</p>
-      <p>I've had the privilege of advising and mentoring several younger students over the past years. If you have any questions regarding studying Economics, the EME, being a Pre-Doc, pursuing Econ Grad School, or just want to connect, don't hesitate to reach out!</p>
+      <p>I study how digital platforms and machine intelligence interact with human behavior and decisions, with applications to industrial organization, public policy, and development.</p>
+      <p>I am a first-year PhD student at <a href="https://economics.mit.edu/people/phd-students/filip-milojevic" target="_blank" rel="noopener">MIT Economics</a> and an ERP Graduate Research Fellow. Before that, I was a Research Fellow at the <a href="https://thenormallab.uchicago.edu/about/" target="_blank" rel="noopener">Normal Lab</a> at the University of Chicago and studied at LSE and LMU Munich.</p>
+      <p>I'm happy to talk to students about studying economics, pre-docs, or applying to grad school. Just reach out!</p>
       <div class="contact">
         <a href="mailto:fmiloje@mit.edu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>fmiloje@mit.edu</a>
         <a href="files/CV_Filip_M.pdf?v=4" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>CV</a>
@@ -122,62 +127,75 @@
         <a href="https://github.com/fmilojevic" target="_blank" rel="noopener"><svg class="ic solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.4 7.86 10.94.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.72-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.18a11.2 11.2 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.11 0 4.43-2.69 5.41-5.25 5.69.41.35.77 1.04.77 2.1 0 1.52-.01 2.75-.01 3.13 0 .31.21.68.8.56A10.98 10.98 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>GitHub</a>
         <a href="https://www.linkedin.com/in/filip-milojević-81557b228/" target="_blank" rel="noopener"><svg class="ic solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5.001 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.82v1.71h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.2c0-1.24-.02-2.83-1.73-2.83-1.74 0-2.01 1.36-2.01 2.74V21h-4V9Z"/></svg>LinkedIn</a>
       </div>
-    </aside>
+      </div>
+      <img class="headshot" src="assets/profile.jpg?v=2" alt="Photo of Filip Milojević" width="900" height="900" />
+    </header>
 
     <main id="top">
       <section id="working-papers">
         <h2>Working Papers</h2>
+        <div>
         <article class="paper">
-          <h3><a href="https://www.nber.org/system/files/working_papers/w35870/w35870.pdf" target="_blank" rel="noopener">Aligning Platform and User Incentives in Social Media Age Restrictions</a></h3><span class="authors">, with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></span>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w35870/w35870.pdf" target="_blank" rel="noopener">Aligning Platform and User Incentives in Social Media Age Restrictions</a></h3>
+          <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue">NBER Working Paper #35870, 2026</p>
           <div class="links">
             <details><summary>Abstract</summary><div class="abstract"><p>Several countries are adopting social media bans for teenagers, yet early evidence suggests limited adherence to the age-based restrictions. Such bans ask platforms to remove profitable customers and teens to give up access to their online social networks. We study an alternative regulatory regime in which platforms remain liable for teens on the adult tier but may offer a <em>safe tier</em> that removes restricted features, such as algorithmic feeds, while preserving interactions with their relevant network. Provision of the safe tier and enforcement are complementary: teens can adhere without giving up access to their network, and platforms can retain displaced adult-tier users as lower-margin customers. This policy design makes the teen decision to avoid the adult tier less dependent on peer dynamics and increases teen welfare for a relevant range of regulatory penalties.</p></div></details>
           </div>
         </article>
         <article class="paper">
-          <h3><a href="https://www.nber.org/system/files/working_papers/w35279/w35279.pdf" target="_blank" rel="noopener">Non-User Externalities</a></h3><span class="authors">, with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://eml.berkeley.edu/~bhandel/" target="_blank" rel="noopener">Benjamin Handel</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></span>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w35279/w35279.pdf" target="_blank" rel="noopener">Non-User Externalities</a></h3>
+          <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://eml.berkeley.edu/~bhandel/" target="_blank" rel="noopener">Benjamin Handel</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></p>
           <p class="venue">NBER Working Paper #35279, 2026</p>
           <div class="links">
             <details><summary>Abstract</summary><div class="abstract"><p>We review an emerging literature on how non-user externalities—the benefits or harms that product adoption imposes differentially on non-users versus users—shape market outcomes. We first present a unified framework that distinguishes non-user externalities from network effects and classic externalities, such as pollution. A key distinction is that those harmed by classic externalities cannot mitigate harm by joining the externality-producing activity, whereas those harmed by negative non-user externalities can—simply by becoming users. This can expand the harm borne by remaining non-users, generating cascade dynamics that can culminate in product market traps: situations in which individuals would prefer the product not to exist, yet nonetheless choose to adopt it rather than remaining non-users. Using new survey evidence covering 25 product markets, we document that negative non-user externalities are pervasive, that the mechanisms behind them differ systematically across products, and that they generate adoption pressure on non-users. We then discuss how non-user externalities affect welfare analysis, firms' strategic incentives, and market structure. We conclude by discussing policy responses, including design regulation and collective coordination mechanisms.</p></div></details>
-            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Externalities_Instructions.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6z"/></svg>Survey instruments</a>
+            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Externalities_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
           </div>
         </article>
         <article class="paper">
-          <h3><a href="https://www.nber.org/system/files/working_papers/w33642/w33642.pdf" target="_blank" rel="noopener">Non-User Externalities and Market Power</a></h3><span class="authors">, with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></span>
+          <h3><a href="https://www.nber.org/system/files/working_papers/w33642/w33642.pdf" target="_blank" rel="noopener">Non-User Externalities and Market Power</a></h3>
+          <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://janfasnacht.com" target="_blank" rel="noopener">Jan Fasnacht</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue">NBER Working Paper #33642, 2025</p>
           <div class="links">
             <details><summary>Abstract</summary><div class="abstract"><p>Firms can increase the demand for their products and consolidate their market power by increasing their users' utility but also by strategically creating negative externalities for competing products' users. We study this mechanism in the smartphone market, analyzing Apple's strategy of marking messages to Android users with distinctive "green bubbles." In surveys with U.S. college students, we show that green bubbles are widely stigmatized and that a majority of both iPhone and Android users would prefer they were removed. An incentivized deactivation experiment reveals that iPhone users require substantial compensation to have their messages appear as green bubbles on other iPhones. Exploiting uncertainty around the DOJ case against Apple, we show that removing green bubbles shifts choices from iPhone to Android. Finally, we document the prevalence of non-user externalities and analyze their implications across a variety of product features.</p></div></details>
-            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Online_Appendix.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>Online appendix</a>
-            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Instructions.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6z"/></svg>Survey instruments</a>
+            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Online_Appendix.pdf" target="_blank" rel="noopener">Online appendix</a>
+            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Non_User_Utility_and_Market_Power_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
           </div>
           <p class="press">Featured in <a href="https://www.economist.com/finance-and-economics/2025/04/24/what-price-cool-31-a-month-according-to-students" target="_blank" rel="noopener">The Economist</a>, <a href="https://bfi.uchicago.edu/insights/63463/" target="_blank" rel="noopener">The Pie Podcast</a>, <a href="https://bfi.uchicago.edu/insights/non-user-utility-and-market-power-the-case-of-smartphones/" target="_blank" rel="noopener">BFI Insights</a></p>
         </article>
+        </div>
       </section>
 
       <section id="publications">
         <h2>Publications</h2>
+        <div>
         <article class="paper">
-          <h3><a href="https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag099/8795233" target="_blank" rel="noopener">Measuring Markets for Network Goods</a></h3><span class="authors">, with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://matthewgentzkow.com" target="_blank" rel="noopener">Matthew Gentzkow</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></span>
+          <h3><a href="https://academic.oup.com/restud/advance-article/doi/10.1093/restud/rdag099/8795233" target="_blank" rel="noopener">Measuring Markets for Network Goods</a></h3>
+          <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://matthewgentzkow.com" target="_blank" rel="noopener">Matthew Gentzkow</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, and <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a></p>
           <p class="venue"><em>Review of Economic Studies</em>, forthcoming</p>
           <div class="links">
             <details><summary>Abstract</summary><div class="abstract"><p>Market definition is challenging in settings with network effects, where substitution patterns depend on changes in network size. We study these effects in the context of social media. We conduct an incentivized experiment comparing substitution in response to a proposed U.S. TikTok ban, in which all users simultaneously leave the app, with substitution when only a single user deactivates. We find substantially higher valuations of alternative social apps under a collective TikTok ban than under an individual TikTok deactivation. Mechanism evidence shows that both anticipated content-supply shifts and social coordination partly explain the wedge, with the relative importance of each channel varying across platforms. We then show that a collective time limit challenge, where peers jointly reduce TikTok and Instagram use, leads to more time spent on alternative social apps than has been observed in prior individual deactivation experiments. Together, our results suggest that individual-level substitution estimates can be an unreliable guide to market definition for network goods.</p></div></details>
-            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/rdag099_supplementary_data.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l5 5v14H6zM14 2.5v5h5M9 12.5h7M9 16.5h7"/></svg>Online appendix</a>
-            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Measuring_Markets_for_Network_Goods_Instructions.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6 7.5-6s7.5 2 7.5 6z"/></svg>Survey instruments</a>
+            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/rdag099_supplementary_data.pdf" target="_blank" rel="noopener">Online appendix</a>
+            <a href="https://github.com/fmilojevic/survey_instructions/blob/main/Measuring_Markets_for_Network_Goods_Instructions.pdf" target="_blank" rel="noopener">Survey instruments</a>
           </div>
           <p class="press">Featured in <a href="https://bfi.uchicago.edu/insights/measuring-markets-for-network-goods/" target="_blank" rel="noopener">BFI Insights</a></p>
         </article>
+        </div>
       </section>
 
       <section id="policy">
         <h2>Policy Articles</h2>
+        <div>
         <article class="paper">
-          <h3><a href="https://www.nber.org/papers/w35162" target="_blank" rel="noopener">Understanding the Limits of Social Media Bans</a></h3><span class="authors">, with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://angeladuckworth.com" target="_blank" rel="noopener">Angela Duckworth</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></span>
+          <h3><a href="https://www.nber.org/papers/w35162" target="_blank" rel="noopener">Understanding the Limits of Social Media Bans</a></h3>
+          <p class="authors">with <a href="https://home.uchicago.edu/bursztyn/" target="_blank" rel="noopener">Leonardo Bursztyn</a>, <a href="https://angeladuckworth.com" target="_blank" rel="noopener">Angela Duckworth</a>, <a href="https://www.rafaeljjd.com" target="_blank" rel="noopener">Rafael Jiménez‑Durán</a>, <a href="https://aaronjleonard.github.io" target="_blank" rel="noopener">Aaron Leonard</a>, <a href="https://sites.google.com/site/chrisrotheconomics" target="_blank" rel="noopener">Christopher Roth</a>, and <a href="https://hls.harvard.edu/faculty/cass-r-sunstein/" target="_blank" rel="noopener">Cass Sunstein</a></p>
           <p class="venue">NBER Working Paper #35162, 2026</p>
           <div class="links">
             <details><summary>Abstract</summary><div class="abstract"><p>What limits the effectiveness of social media bans? When access restrictions can be circumvented, their success may depend on the social incentives to adhere, since leaving a platform is costly when peers remain. We examine this coordination problem in Australia, which in December 2025 became the first country to ban under-16s from major social media platforms. Surveying Australian teenagers four months after implementation, we found that approximately 25% of 14–15-year-olds adhered to the ban. Yet teenagers reported requiring two out of three peers to adhere before adhering themselves, and those adhering were perceived to be less popular. These findings suggest that adherence may be difficult to sustain when it is below the level needed to make it socially attractive. Consistent with this mechanism, adherence fell to about 5% two months later. Our results highlight a limit of bans: formal rules may struggle to change behavior when social forces favor non-adherence. Policies seeking to reduce teenage social media use may therefore need to address social norms alongside platform and user incentives.</p></div></details>
           </div>
           <p class="press">Featured in <a href="https://www.nytimes.com/2026/05/08/opinion/social-media-teens-phones-australia-solutions.html" target="_blank" rel="noopener">The New York Times</a>, <a href="https://www.faz.net/aktuell/wirtschaft/wirtschaftswissen/social-media-verbot-in-australien-die-coolen-bleiben-online-accg-200822182.html" target="_blank" rel="noopener">Frankfurter Allgemeine Zeitung</a> (op-ed), <a href="https://marginalrevolution.com/marginalrevolution/2026/05/the-social-media-ban-in-australia-how-is-it-going.html" target="_blank" rel="noopener">Marginal Revolution</a>, <a href="https://bfi.uchicago.edu/insights/but-the-cool-kids-are-still-online-behind-australias-failed-social-media-ban/?occurrence_id=0" target="_blank" rel="noopener">The Pie Podcast</a>, <a href="https://www.cato.org/research-briefs-economic-policy/australias-social-media-ban-did-not-change-norms" target="_blank" rel="noopener">Cato Institute</a></p>
         </article>
+        </div>
       </section>
 
       <footer>Last updated <time datetime="2026-12-27">Dec 27, 2026</time></footer>
