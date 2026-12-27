@@ -1,11 +1,11 @@
 // A small robot goes about its day: sleep, pancakes, sweeping, laundry, work, reading.
 // Everything is drawn from the scene time, so pausing or resizing never breaks it.
-// Hover: it stops and waves. Click: it jumps (or wakes up).
+// Hover: it stops and waves. Click: it slides off and breakdances (or wakes up).
 (function () {
   var cv = document.getElementById('day'), c = cv.getContext('2d'), band = cv.parentNode;
   var btn = band.querySelector('.bot'), net = document.getElementById('net');
   var HT = 136, W = 0, R = 0, ox = 0, TAU = Math.PI * 2;
-  var clock = 0, hover = false, hv = 0, jump = 0, J = 0, botX = 0;
+  var clock = 0, hover = false, hv = 0, dance = 0, ghost = false, seen = null, from = 0, to = 0, botX = 0;
   var C = { body: '#a9d8bc', head: '#d9efe3', limb: '#86bb9d', dark: '#1d3128', gold: '#f2c879', cream: '#f3ead7',
     wood: '#c0925f', wood2: '#99703f', coral: '#e2937a', blue: '#93b9cb', sage: '#6f9d85', white: '#fbfaf5', line: '#c9d8cf' };
 
@@ -65,27 +65,31 @@
     box(-10, -12, 20, 13, 2, C.white); ln([-9.500, -2.500, 9.500, -2.500], 1.200, C.line); c.restore();
   }
   function bot(o) {
-    var up = (o.up || 0) + J, sq = o.sq || 1, L = o.L, Rr = o.R, w = o.ph != null, s = w ? Math.sin(o.ph) : 0, free = o.free || 1;
+    var up = o.up || 0, sq = o.sq || 1, L = o.L, Rr = o.R, w = o.ph != null, s = w ? Math.sin(o.ph) : 0, free = o.free || 1;
+    if (ghost && !o.dancer) { seen = o; return } // away dancing: only the furniture stays
     botX = o.x;
     if (!o.noShade) oval(o.x, 0, 15 - Math.min(7, up * .2), 2.600, 'rgba(10,25,18,.25)');
     c.save(); c.translate(o.x, -up - (w ? Math.abs(Math.cos(o.ph)) * 1.500 : 0)); c.rotate(o.tilt || 0); c.scale(1 + (1 - sq) * .7, sq);
+    if (o.flip) { c.translate(0, -28); c.rotate(o.flip); c.translate(0, 28) }
+    var tc = o.turn ? Math.cos(o.turn) : 1, rear = tc < 0; if (o.turn) c.scale(Math.max(.22, Math.abs(tc)), 1);
     if (!L) L = [-14 - s * 5, -13]; if (!Rr) Rr = [14 - s * 5, -13];
-    var h = { look: o.look, ly: o.ly, eye: o.eye }, k = io(hv);
+    var h = { look: o.look, ly: o.ly, eye: o.eye }, k = o.dancer ? 0 : io(hv);
     if (k > 0) {
       var wv = [free * (21 + 3.500 * Math.sin(clock * 11)), -41], q = free > 0 ? Rr : L, n = [mix(q[0], wv[0], k), mix(q[1], wv[1], k)];
       if (free > 0) Rr = n; else L = n;
       if (k > .5) h = { look: 0, ly: 0, eye: 'happy' };
     }
-    if (jump) { var a = Math.sin(Math.PI * jump / .7); if (free > 0 || !o.hold) Rr = [mix(Rr[0], 21, a), mix(Rr[1], -44, a)]; if (free < 0 || !o.hold) L = [mix(L[0], -21, a), mix(L[1], -44, a)]; h.eye = 'happy' }
     [-1, 1].forEach(function (d) {
       var f = w ? d * s : 0, fx = d * 5.500 + f * 6.500, fy = w ? -Math.max(0, d * Math.cos(o.ph)) * 4 : 0;
+      if (o.legs) { fx = o.legs[d > 0 ? 1 : 0][0]; fy = o.legs[d > 0 ? 1 : 0][1] }
       if (o.sit) { fx = d * 6 + Math.sin(clock * 2.200 + d) * 1.500; fy = 1 }
       ln([d * 5.500, -14, fx, fy - 3], 4.800, C.limb); box(fx - 4.500 + (o.look || 0) * 1.200, fy - 4.200, 9, 4.200, 2, C.limb);
     });
     if (o.behind) o.behind();
     box(-11, -32, 22, 20, 6.500, C.body); box(-5, -26, 10, 7, 2.500, '#8cc3a4'); dot(-1.800, -22.500, 1.200, C.gold); dot(2.200, -22.500, 1.200, C.head);
     c.save(); c.translate(0, -33 + (o.nod || 0)); c.rotate(o.head || 0);
-    ln([0, -20, 0, -26], 1.800, C.limb); dot(0, -27.500, 2.500, C.gold); face(h);
+    if (!o.dancer || Math.cos(o.flip || 0) > 0) { ln([0, -20, 0, -26], 1.800, C.limb); dot(0, -27.500, 2.500, C.gold) }
+    if (rear) { box(-16, -21, 32, 22, 8.500, C.head); ln([-5, -12, 5, -12], 1.500, C.limb); ln([-5, -8, 5, -8], 1.500, C.limb) } else face(h);
     if (o.cap) hatCap(o.cap); if (o.top) o.top(); c.restore();
     if (o.front) o.front(L, Rr);
     arm(-1, L); arm(1, Rr);
@@ -113,7 +117,7 @@
     var ring = t > 4.100 && t < 5.500, awake = t > 4.300, hit = sg(t, 5.200, 5.500), rise = back(sg(t, 5.700, 6.200)) * (t > 5.700 ? 1 : 0);
     var inBed = inn >= 1 && up <= 0, breathe = Math.sin(clock * 2) * 1.200;
     bed(t, 8.300, inBed && function () {
-      c.save(); c.translate(-21, -22 - rise * 9 + (ring ? Math.sin(clock * 50) * .8 : 0) - J * .4); c.rotate(mix(-.3, 0, rise)); 
+      c.save(); c.translate(-21, -22 - rise * 9 + (ring ? Math.sin(clock * 50) * .8 : 0)); c.rotate(mix(-.3, 0, rise)); 
       if (t < 5.700 && t > 4.900) { c.save(); c.translate(-8, 20); arm(-1, [mix(-10, -26, hit) , mix(-40, -31, hit * hit) - 0]); c.restore() }
       face({ look: ring && !hit ? -1 : 0, eye: hv > .3 ? 'sleepy' : t < 4.300 ? 'shut' : ring ? 'wide' : 'sleepy' }); hatCap(1); c.restore();
     }, inBed ? 9 + breathe + rise * 3 : 2, t > 5.450 ? .38 : 1, ring && hit < .9);
@@ -235,6 +239,37 @@
     if (t > 9.200 && t < 10.500) zzz(x + 12, -58);
   }
 
+  // ---------- the break ----------
+  var BACK = 5.2;
+  function startDance() {
+    from = botX; var d = W - from > from ? 1 : -1; to = Math.max(26, Math.min(W - 26, from + d * 84)); dance = .001;
+  }
+  function danceLength() { return BACK + Math.abs(to - from) / 95 }
+  function breakdance(t) {
+    var o = seen || {}, d = to > from ? 1 : -1, u0 = o.up || 0, hat = o.top ? 17 : o.cap ? 12 : 0, i, P = { dancer: 1, x: to, eye: 'happy', cap: o.cap, top: o.top && function () { hatChef(0, 1) } };
+    var beat = clock * 8;
+    if (t < .25) { var w = io(t / .25); P.x = from - d * 7 * w; P.up = u0; P.sq = 1 - .2 * w; P.look = d; P.eye = 'wide' } // wind up
+    else if (t < .85) { // boost
+      var u = (t - .25) / .6, e = 1 - Math.pow(1 - u, 3); P.x = mix(from - d * 7, to, e); P.up = u0 * (1 - e) + (u0 ? 14 * Math.sin(Math.PI * Math.min(1, u * 1.5)) : 0); P.tilt = -d * .42 * (1 - u * u); P.look = d; P.legs = [[-5.5 + (d > 0 ? 0 : -9), 0], [5.5 + (d > 0 ? 9 : 0), 0]];
+      P.L = [-20, -30]; P.R = [20, -30];
+      for (i = 0; i < 4; i++) { c.globalAlpha = (1 - u) * .7; ln([P.x - d * (20 + i % 2 * 5), -10 - i * 11, P.x - d * (20 + (1 - e) * 60 + i % 2 * 12), -10 - i * 11], 2, C.gold); c.globalAlpha = 1 }
+    } else if (t < 2.1) { // toprock
+      var b = Math.sin(beat), z = Math.abs(b); P.up = 5 * z; P.sq = 1 - .08 * (1 - z); P.tilt = b * .1; P.look = b * .8;
+      P.L = b > 0 ? [-2, -24] : [-22, -34]; P.R = b > 0 ? [22, -34] : [2, -24]; P.legs = [[-6 + (b > 0 ? 9 * b : 0), b > 0 ? -2 : 0], [6 + (b < 0 ? 9 * b : 0), b < 0 ? -2 : 0]];
+    } else if (t < 2.45) { var f = io((t - 2.1) / .35); P.flip = d * Math.PI * f; P.up = 20 * Math.sin(Math.PI * f) + hat * f; P.L = [-20, -38]; P.R = [20, -38] } // over it goes
+    else if (t < 3.9) { // headspin
+      var q = (t - 2.45) / 1.45, sp = 34 * (q - q * q * .35) + .001, s1 = 13 + 3 * Math.sin(beat); P.flip = Math.PI; P.up = hat; P.turn = sp; P.tilt = Math.sin(clock * 9) * .05; P.legs = [[-s1 - 5, -3], [s1 + 5, -3]]; P.L = [-20, -26]; P.R = [20, -26];
+      c.strokeStyle = C.gold; c.lineWidth = 1.6; c.globalAlpha = .55; [0, 1].forEach(function (k) { c.beginPath(); c.ellipse(to, -4 - k * 3, 23 + k * 5, 4.5, 0, sp + k * 2.5, sp + k * 2.5 + 1.8); c.stroke() }); c.globalAlpha = 1;
+    } else if (t < 4.5) { // freeze
+      var g = back(sg(t, 3.9, 4.1)); P.flip = Math.PI - d * .5 * g; P.up = hat + 1; P.legs = [[-17, -8], [9, 1]]; P.L = [-20, -42]; P.R = [20, -42]; if (d < 0) P.legs = [[-9, 1], [17, -8]];
+      for (i = 0; i < 5; i++) { var an = -Math.PI * (.12 + i * .19), rr = 38 + 8 * sg(t, 3.95, 4.4); c.globalAlpha = 1 - sg(t, 4.2, 4.5); ln([to + Math.cos(an) * rr, -26 + Math.sin(an) * rr, to + Math.cos(an) * (rr + 6), -26 + Math.sin(an) * (rr + 6)], 2, C.gold); c.globalAlpha = 1 }
+    } else if (t < 4.8) { var v = io((t - 4.5) / .3); P.flip = mix(Math.PI - d * .5, d > 0 ? 0 : TAU, v); P.up = 22 * Math.sin(Math.PI * v) + hat * (1 - v) } // kick up
+    else if (t < BACK) { var m = sg(t, 4.8, 4.95); P.sq = 1 - .18 * Math.sin(Math.PI * m); P.L = [-21, -44]; P.R = [21, -44]; P.look = 0 } // ta-da
+    else { var n = cl((t - BACK) / (Math.abs(to - from) / 95)); P.x = mix(to, from, n); P.ph = t * 17; P.look = -d; P.eye = 'open'; P.up = u0 * io(sg(n, .8, 1)) }
+    bot(P);
+    if (t > .9 && t < 4.8) for (i = 0; i < 3; i++) { var y = (clock * .7 + i / 3) % 1; txt(i % 2 ? '\u266B' : '\u266A', to + (i - 1) * 25 + Math.sin(y * 7) * 4, -62 - y * 34, 14, Math.sin(Math.PI * y), C.gold) }
+  }
+
   // ---------- the day ----------
   var day = [
     { f: sleep, d: 9.4, a: function () { return X(.3) + 64 }, b: function () { return X(.3) + 64 }, mood: 'open' },
@@ -251,26 +286,27 @@
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, HT); c.translate(0, HT - 5);
   }
   function draw() {
-    size(); J = jump ? 25 * Math.sin(Math.PI * jump / .7) : 0;
+    size(); ghost = dance > 0;
     if (walking) {
       var a = day[i].b(), b = day[(i + 1) % day.length].a(), D = Math.abs(b - a), u = cl(t * 44 / D);
-      bot({ x: mix(a, b, u), ph: hover || jump ? null : t * 8.500, look: b > a ? .9 : -.9, eye: day[i].mood === 'sleepy' ? 'sleepy' : 'open', cap: day[i].mood === 'sleepy' ? 1 : 0 });
+      bot({ x: mix(a, b, u), ph: hover ? null : t * 8.500, look: b > a ? .9 : -.9, eye: day[i].mood === 'sleepy' ? 'sleepy' : 'open', cap: day[i].mood === 'sleepy' ? 1 : 0 });
       if (u >= 1) { walking = false; i = (i + 1) % day.length; t = 0; fresh = true }
     } else { day[i].f(t, fresh); fresh = false; if (t >= day[i].d) { t = 0; if (Math.abs(day[(i + 1) % day.length].a() - day[i].b()) < 2) { i = (i + 1) % day.length; fresh = true } else walking = true } }
+    if (ghost) breakdance(dance);
     var lying = !walking && i === 0 && t > 1.2 && t < 6.5;
     btn.style.transform = 'translate(' + ((lying ? X(.3) - 22 : botX) - 24).toFixed(1) + 'px,0)';
   }
   function frame(now) {
     var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; clock += dt;
-    if (jump) { jump += dt; if (jump >= .7) jump = 0 } else if (!hover) t += dt;
-    hv = cl(hv + (hover ? dt : -dt) * 6); draw(); raf = requestAnimationFrame(frame);
+    if (dance) { dance += dt; if (dance >= danceLength()) dance = 0 } else if (!hover) t += dt;
+    hv = cl(hv + (hover && !dance ? dt : -dt) * 6); draw(); raf = requestAnimationFrame(frame);
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var still = function () { size(); clock = 1; bot({ x: X(.2) }) }; still(); addEventListener('resize', still); btn.hidden = true; return;
   }
   btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true });
   btn.addEventListener('pointerleave', function () { hover = false });
-  btn.addEventListener('click', function () { if (jump) return; if (!walking && i === 0 && t > 1.2 && t < 4.1) t = 4.1; else jump = .001 });
+  btn.addEventListener('click', function () { if (dance) return; if (!walking && i === 0 && t > .5 && t < 7.3) { if (t < 4.1) t = 4.1 } else startDance() });
   function run(on) { if (on && !raf) { last = 0; raf = requestAnimationFrame(frame) } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0 } }
   draw();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { run(e[e.length - 1].isIntersecting) }).observe(cv); else run(true);
