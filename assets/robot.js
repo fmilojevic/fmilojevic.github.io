@@ -1,6 +1,6 @@
-// A small digital Filip goes about a researcher's day: pancakes, work (and a spilled tea),
-// a seminar, quitting the phone alone and then together with friends, soccer, laundry,
-// a letter from the editor, reading, sleep.
+// The page opens quietly. After a few seconds a small digital Filip peeks in from the side,
+// waves, and starts a researcher's day: pancakes, work (and a spilled tea), a seminar, soccer
+// with a friend, laundry, a letter from the editor, reading, sleep.
 // Everything is drawn from the scene time, so pausing or resizing never breaks it.
 // Hover: it stops and waves. Click: it slides off and breakdances (or wakes up).
 (function () {
@@ -188,57 +188,55 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
       } });
   }
   function puddle(k, a) { if (k < .02) return; var x = X(.36) + 52; c.globalAlpha = a; oval(x, -.5, 24 * k, 3.400 * Math.min(1, k * 1.300), '#b98048'); oval(x - 6 * k, -1.300, 9 * k, 1.100 * k, '#d9a873'); c.globalAlpha = 1 }
-  function clean(t) { // 9.4s: mops up the tea, then covers what is left
-    var d = 9.4, x = X(.36), px = x + 52, u = sg(t, .6, 4.400) * 5, mopping = u > 0 && u < 5, st = mopping ? Math.sin(u * TAU) : 0, have = back(sg(t, .05, .45)) * (1 - sg(t, 5.300, 5.600)), tip = 34 + st * 15;
-    var k = mix(1, .5, u / 5), out = sg(t, d - .35, d), drop = sg(t, 5.900, 6.250), roll = back(sg(t, 6.200, 6.650)) * (t > 6.200 ? 1 : 0), sly = t > 6.900 && t < 8, i;
-    puddle(k * (drop >= 1 && roll > .9 ? 0 : 1), mix(1, .7, u / 5));
-    if (t > 5.900) { // the rug
-      var w = mix(5, 31, roll) * (1 - out), y = -46 * (1 - drop * drop);
-      c.save(); c.translate(px, y); if (roll < .3) { dot(0, -5, 5, C.blue); dot(0, -5, 2.500, C.cream) }
-      box(-w, -3.500 * (1 - out), w * 2, 3.500 * (1 - out), 1.500, C.blue); if (w > 12) { ln([-w + 5, -1.800, w - 5, -1.800], 1.200, C.cream); [-1, 1].forEach(function (e) { ln([e * w, -.6, e * (w + 3), -.6], 1.200, C.cream); ln([e * w, -2.600, e * (w + 3), -2.600], 1.200, C.cream) }) } c.restore();
-      var pf = sg(t, 6.250, 6.700); if (pf > 0 && pf < 1) for (i = -1; i < 2; i += 2) { c.globalAlpha = (1 - pf) * .6; dot(px + i * (24 + 14 * pf), -3 - 5 * pf, 3 + 2 * pf, C.line); c.globalAlpha = 1 }
-    }
-    var stare = t > 4.500 && t < 5.900;
-    bot({ x: x + (mopping ? st * 2.500 : 0), look: sly ? (t < 7.450 ? -1 : 1) : t > 8 ? 0 : .9, ly: t < 6.900 ? .8 : 0, eye: t > 8 ? 'happy' : stare && t > 5 ? 'sleepy' : 'open', free: -1, hold: 1, tilt: .05 + st * .05 * (mopping ? 1 : 0) - .05 * sg(t, 4.400, 4.800), nod: t > 8 ? Math.sin(t * 9) * .8 : 0, head: stare ? Math.sin(t * 13) * .07 * bump(t, 4.900, 5.600) : 0,
-      L: have > .1 ? [6, -27] : sly || t > 8 ? [-7, -17] : null, R: have > .1 ? [15, -19] : sly || t > 8 ? [7, -17] : null,
+  function clean(t) { // 6s: mops up the tea until the floor sparkles
+    var x = X(.36), px = x + 52, u = sg(t, .5, 3.400) * 4, mopping = u > 0 && u < 4, st = mopping ? Math.sin(u * TAU) : 0, have = back(sg(t, .05, .4)) * (1 - sg(t, 5.200, 5.500)), tip = 34 + st * 15, done = t > 3.700, i;
+    puddle(1 - io(u / 4), 1);
+    bot({ x: x + st * 2.500, look: done && t > 4.300 ? 0 : .9, ly: done && t > 4.300 ? 0 : .8, eye: done ? 'happy' : 'open', free: -1, hold: 1, tilt: st * .05, nod: done ? Math.sin(t * 9) * .8 : 0, up: 5 * bump(t, 3.750, 4.050),
+      L: have > .1 ? [6, -27] : null, R: have > .1 ? [15, -19] : null,
       front: function () {
         if (have < .05) return; c.save(); c.globalAlpha = cl(have); ln([3, -32, tip - 1, -7], 2.600, C.wood); c.translate(tip, 0); box(-4, -9, 8, 3.500, 1.500, C.sage);
         for (var n = -3; n < 4; n++) ln([n * 1.100, -6, n * 2.400 - st * 2.500, 0], 2, n % 2 ? C.white : C.line); c.restore();
       } });
-    if (t > 8 && t < 9.200) for (i = 0; i < 2; i++) { var n = sg(t, 8 + i * .4, 9.100 + i * .1); txt('\u266A', x + 20 + i * 9 + Math.sin(n * 7) * 3, -48 - n * 24, 13, Math.sin(Math.PI * n), C.gold) }
+    for (i = 0; i < 3; i++) { // sparkles
+      var k = bump(t, 3.500 + i * .28, 4.400 + i * .28) * 6, sx = px + [-4, 15, 4][i], sy = [-7, -11, -20][i]; if (k < .3) continue;
+      c.fillStyle = C.white; c.beginPath(); c.moveTo(sx, sy - k); c.quadraticCurveTo(sx, sy, sx + k, sy); c.quadraticCurveTo(sx, sy, sx, sy + k); c.quadraticCurveTo(sx, sy, sx - k, sy); c.quadraticCurveTo(sx, sy, sx, sy - k); c.fill();
+    }
   }
   function ball(x, y, rot, sx) {
     c.save(); c.translate(x, y); c.scale(sx || 1, 2 - (sx || 1)); c.rotate(rot); dot(0, 0, 6.500, C.white); dot(0, 0, 2.200, C.dark);
     for (var n = 0; n < 5; n++) { var a = n * TAU / 5; ln([Math.cos(a) * 2, Math.sin(a) * 2, Math.cos(a) * 4.400, Math.sin(a) * 4.400], .9, '#7d8f86'); dot(Math.cos(a) * 5.500, Math.sin(a) * 5.500, 1.200, C.dark) } c.restore();
   }
   function hitWall(x, y, u, s) { if (u <= 0 || u >= 1) return; c.globalAlpha = 1 - u; [-.8, 0, .8].forEach(function (a) { var p = 6 + u * 9; ln([x - s * Math.cos(a) * p, y + Math.sin(a) * p, x - s * Math.cos(a) * (p + 5), y + Math.sin(a) * (p + 5)], 1.800, C.gold) }); c.globalAlpha = 1 }
-  function pitch() { return W - 126 }
-  function soccer(t) { // 11s: the edges of the panel are the walls
-    var d = 11, x = pitch(), foot = x + 18, wr = W - 6.500, wl = 6.500, kicks = [1.500, 3.100, 4.700], hh = [15, 28, 42], P = 6.400, i;
-    var bx = foot, by = 0, rot = 0, sq = 1, kick = 0, wind = 0;
-    if (t < 1.200) { var q = sg(t, .35, 1.150); by = 92 * Math.pow(1 - Math.min(1, q / .55), 2) * (q < .55 ? 1 : 0) + (q > .55 ? 14 * Math.sin(Math.PI * (q - .55) / .45) : 0); if (q < .55) by = 92 * (1 - q * q / .3025) }
-    kicks.concat([P]).forEach(function (k, n) { var g = t - k; if (g > -.3 && g < 0) wind = 1 + g / .3 < .5 ? (g + .3) / .15 : 1; if (g >= 0 && g < .4) kick = Math.sin(Math.PI * g / .4); });
-    kicks.forEach(function (k, n) {
-      var g = t - k; if (g < 0 || g > 1.150) return; var a = sg(g, 0, .34), b = sg(g, .34, 1.150);
-      if (b <= 0) { bx = mix(foot, wr, a); by = hh[n] * Math.sin(a * Math.PI / 2) } else { bx = mix(wr, foot, b); by = b < .5 ? hh[n] * (1 - 4 * b * b) : (6 + n * 3) * Math.sin(Math.PI * (b - .5) * 2) }
-      rot = (bx - foot) / 7; sq = 1 - .35 * bump(g, .28, .44); hitWall(wr, -hh[n] - 6.500, sg(g, .34, .6), 1);
+  function soccer(t) { // passing with a friend, until one shot goes off both edges of the panel
+    var d = 10.8, x = X(.27), fx = X(.78), foot = x + 18, ff = fx - 18, wr = W - 6.500, wl = 6.500, mine = [1.900, 3.500, 5.100], his = [2.700, 4.300, 5.900], hh = [16, 26, 38], P = 6.700, i;
+    var bx = foot, by = 0, sq = 1, kick = 0, wind = 0, fk = 0, fw = 0;
+    if (t < 1.700) { var q = sg(t, .9, 1.600); by = q < .55 ? 92 * (1 - q * q / .3025) : 13 * Math.sin(Math.PI * (q - .55) / .45) }
+    mine.concat([P]).forEach(function (k) { var g = t - k; if (g > -.3 && g < 0) wind = Math.min(1, (g + .3) / .15); if (g >= 0 && g < .4) kick = Math.sin(Math.PI * g / .4) });
+    his.forEach(function (k) { var g = t - k; if (g > -.22 && g < 0) fw = Math.min(1, (g + .22) / .12); if (g >= 0 && g < .4) fk = Math.sin(Math.PI * g / .4) });
+    [0, 1, 2].forEach(function (n) {
+      var a = sg(t, mine[n], mine[n] + .65), b = sg(t, his[n], his[n] + .65), h = hh[n];
+      if (t >= mine[n] && t < his[n]) { bx = mix(foot, ff, a); by = h * 4 * a * (1 - a) }
+      else if (t >= his[n] && t < his[n] + .8) { bx = mix(ff, foot, b); by = (h + 6) * 4 * b * (1 - b) }
     });
-    var T1 = P + .24, T2 = T1 + .75, T3 = T2 + .45; // one kick too hard: right wall, left wall, back of the head
+    var T1 = P + .3, T2 = T1 + .8, T3 = T2 + .45; // over the friend, right edge, left edge, back of the head
     if (t >= P) {
-      if (t < T1) { var a1 = sg(t, P, T1); bx = mix(foot, wr, a1); by = 50 * a1 }
-      else if (t < T2) { var a2 = sg(t, T1, T2); bx = mix(wr, wl, a2); by = mix(50, 58, a2) + 150 * a2 * (1 - a2) }
+      if (t < T1) { var a1 = sg(t, P, T1); bx = mix(foot, wr, a1); by = 62 * Math.sin(a1 * Math.PI / 2) }
+      else if (t < T2) { var a2 = sg(t, T1, T2); bx = mix(wr, wl, a2); by = mix(62, 58, a2) + 130 * a2 * (1 - a2) }
       else if (t < T3) { var a3 = sg(t, T2, T3); bx = mix(wl, x - 18, a3); by = mix(58, 38, a3) + 30 * a3 * (1 - a3) }
-      else { var a4 = sg(t, T3, T3 + 1.300); bx = mix(x - 18, x - 58, 1 - Math.pow(1 - a4, 2)); by = a4 < .4 ? mix(38, 0, a4 * a4 / .16) + 40 * a4 * (1 - a4 / .4) : a4 < .75 ? 12 * Math.sin(Math.PI * (a4 - .4) / .35) : 0 }
-      rot = bx / 7; hitWall(wr, -56.500, sg(t, T1, T1 + .3), 1); hitWall(wl, -64.500, sg(t, T2, T2 + .3), -1);
+      else { var a4 = sg(t, T3, T3 + 1.300); bx = mix(x - 18, x - 52, 1 - Math.pow(1 - a4, 2)); by = a4 < .4 ? mix(38, 0, a4 * a4 / .16) + 40 * a4 * (1 - a4 / .4) : a4 < .75 ? 12 * Math.sin(Math.PI * (a4 - .4) / .35) : 0 }
+      hitWall(wr, -68.500, sg(t, T1, T1 + .3), 1); hitWall(wl, -64.500, sg(t, T2, T2 + .3), -1);
     }
-    var bonk = sg(t, T3, T3 + .18) * (1 - io(sg(t, T3 + .9, T3 + 1.500))), proud = t > T1 + .1 && t < T3, dizzy = t > T3 && t < T3 + 1.700, look = t > T3 + 1.700, mud = Math.min(1, .16 * [1.840, 3.440, 5.040].filter(function (k) { return t > k + .8 }).length) + .55 * sg(t, T3, T3 + .15);
-    var leg = kick > 0 ? [mix(6, 22, kick), -9 * kick] : wind ? [mix(5.500, -7, wind), -5 * wind] : [5.500, 0], ready = !proud && !dizzy && !look;
-    var out = 1 - sg(t, d - .5, d - .2);
-    c.globalAlpha = .22 * out; oval(bx, 0, Math.max(3, 7 - by * .05), 2, '#0a1912'); c.globalAlpha = t > .35 ? out : 0; ball(bx, -by - 6.500, rot, sq); c.globalAlpha = 1;
-    bot({ x: x + (ready ? Math.sin(t * 7) * .8 : 0) + bonk * 5, shirt: sg(t, .05, .3), mud: mud, up: (ready && !kick && !wind ? Math.abs(Math.sin(t * 7)) * 1.800 : 0) + (proud ? Math.abs(Math.sin(t * 9)) * 6 : 0) + 7 * bump(t, .05, .35),
-      sq: 1 - .2 * bump(t, T3, T3 + .25), tilt: kick * -.12 + wind * .08 * (kick ? 0 : 1) + bonk * .3, look: look ? 0 : proud || dizzy ? 0 : .9, ly: look ? 1.500 : ready ? cl(by / 50) * -1.600 + .5 : 0, eye: dizzy ? 'dizzy' : proud ? 'happy' : look ? (t > d - 1 ? 'sleepy' : 'open') : 'open',
-      legs: kick || wind ? [[-5.500, 0], leg] : null, L: proud ? [-21, -44] : dizzy ? [-19, -40] : kick ? [-3 + 0, -24] : look ? [-9, -20] : [-17, -20], R: proud ? [21, -44] : dizzy ? [19, -40] : kick ? [18, -30] : look ? [9, -20] : [17, -20], hold: ready ? 0 : 1 });
-    if (dizzy) for (i = 0; i < 4; i++) { var an = clock * 5 + i * TAU / 4; txt('\u2605', x + 6 + Math.cos(an) * 19, -62 + Math.sin(an) * 4.500, 9, 1 - sg(t, T3 + 1.400, T3 + 1.700), C.gold) }
+    // the friend jogs in, plays, ducks, laughs, jogs off
+    var inn = sg(t, .1, 1.300), off = sg(t, 9.400, 10.700), px = off > 0 ? mix(fx, W + 34, off) : mix(W + 34, fx, inn), jog = inn < 1 || off > 0, laugh = t > T3 && !off, wave = t > 1.250 && t < 1.750, duck = bump(t, P + .05, P + .55);
+    bot({ friend: C.gold, x: px, ph: jog ? t * 13 : null, look: off > 0 ? .9 : -.9, ly: duck > .1 ? -1.200 : 0, eye: laugh ? 'happy' : duck > .1 ? 'wide' : 'open', sq: 1 - .24 * duck, up: laugh ? Math.abs(Math.sin(t * 11)) * 2.500 : 0, nod: laugh ? Math.sin(t * 22) * .7 : 0,
+      legs: jog ? null : fk ? [[mix(-6, -22, fk), -9 * fk], [5.500, 0]] : fw ? [[mix(-5.500, 7, fw), -5 * fw], [5.500, 0]] : null, tilt: fk * .12, L: wave ? [-20, -40 + Math.sin(t * 16) * 3] : laugh ? [-4, -18] : null, R: laugh ? [4, -18] : null });
+    var bonk = sg(t, T3, T3 + .18) * (1 - io(sg(t, T3 + .7, T3 + 1.200))), proud = t > T1 + .1 && t < T3, dizzy = t > T3 && t < T3 + 1.300, look = t > T3 + 1.300, mud = Math.min(1, .16 * his.filter(function (k) { return t > k + .65 }).length) + .55 * sg(t, T3, T3 + .15);
+    var ready = !proud && !dizzy && !look, out = 1 - sg(t, d - .5, d - .2);
+    c.globalAlpha = .22 * out; oval(bx, 0, Math.max(3, 7 - by * .05), 2, '#0a1912'); c.globalAlpha = t > .9 ? out : 0; ball(bx, -by - 6.500, bx / 7, sq); c.globalAlpha = 1;
+    bot({ x: x + bonk * 5, shirt: sg(t, .05, .3), mud: mud, up: (proud ? Math.abs(Math.sin(t * 9)) * 6 : 0) + 7 * bump(t, .05, .35), sq: 1 - .2 * bump(t, T3, T3 + .25), tilt: kick * -.12 + (kick ? 0 : wind * .08) + bonk * .3,
+      look: ready ? .9 : 0, ly: look ? 1.500 : 0, eye: dizzy ? 'dizzy' : proud ? 'happy' : look && t > d - .9 ? 'sleepy' : 'open', legs: kick ? [[-5.500, 0], [mix(6, 22, kick), -9 * kick]] : wind ? [[-5.500, 0], [mix(5.500, -7, wind), -5 * wind]] : null,
+      L: proud ? [-21, -44] : dizzy ? [-19, -40] : kick ? [-3, -24] : look ? [-9, -20] : [-17, -20], R: proud ? [21, -44] : dizzy ? [19, -40] : kick ? [18, -30] : look ? [9, -20] : [17, -20], hold: ready ? 0 : 1 });
+    if (dizzy) for (i = 0; i < 4; i++) { var an = clock * 5 + i * TAU / 4; txt('\u2605', x + 6 + Math.cos(an) * 19, -66 + Math.sin(an) * 4.500, 9, 1 - sg(t, T3 + 1.050, T3 + 1.300), C.gold) }
   }
   function laundry(t) { // 10s: the jersey goes in muddy and comes out clean, and very small
     var d = 10, wx = X(.74), x = wx - 41, s = pop(t, d - .3), spin = sg(t, 1.300, 5.200) * (1 - sg(t, 5.700, 6)), amp = spin * spin * (1 + 1.500 * sg(t, 3.200, 5.200)), sh = Math.sin(clock * 46) * amp * 1.200, hop = sg(t, 3.600, 4.200) * (1 - sg(t, 5.600, 5.800)) * Math.abs(Math.sin(clock * 15)) * 4.500;
@@ -263,8 +261,8 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     bubble('?', x - away - 14, -66, back(sg(t, 7.900, 8.200)) * (t > 7.900 ? 1 : 0) * (1 - sg(t, 9.200, 9.400)));
   }
   var ran = 0;
-  function work(t, first) { // 8.8s: runs something on the computer, and the network reacts
-    if (t > 3) t += 1.600; // skip some typing
+  function work(t, first) { // runs something on the computer, and the network reacts
+    if (t > 3) t += 2.200; // skip some typing
     var d = 10.400, x = X(.36), s = pop(t, d), type = t > 1 && t < 5.600, oops = t > 8.150, tip = io(sg(t, 7.350, 7.600)), enter = bump(t, 5.700, 6.100), win = sg(t, 6.900, 7.200) * (1 - sg(t, 7.950, 8.150)), w = Math.sin(clock * 5) * .5 + .5, k = cl(s);
     at(x, s, function () { box(-15, -44, 30, 40, 9, C.sage); ln([0, -8, 0, -2], 4, '#4a5a52'); ln([-10, -1.500, 10, -1.500], 3, '#4a5a52') });
     if (first) ran = 0; if (t > 6 && !ran) { ran = 1; net.tapRandom() }
@@ -332,23 +330,7 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
         if (end) [-1, 1].forEach(function (e) { dot(e * (3 + 3 * Math.abs(Math.sin(t * 14 + k))), -23, 2.500, C.head) });
         ln([0, -20, 0, -24], 1.500, C.limb); dot(0, -25, 1.900, a[1]); box(-9.500, -21, 19, 14, 5.500, C.head); ln([-3, -15, 3, -15], 1.200, C.limb); ln([-3, -12, 3, -12], 1.200, C.limb);
       }) });
-    say(t < 7.300 ? 'Not a question\u2026' : '\u2026more of a comment', x + 126, -30, q ? back(sg(t, 6.200, 6.450)) * (1 - sg(t, 8.500, 8.700)) : 0);
-  }
-  function phone(on, col) { c.save(); box(-4.500, -7.500, 9, 14, 2, C.dark); box(-3.500, -6, 7, 10.500, 1, on ? col : '#4a5a52'); if (on) { c.globalAlpha = .18; oval(0, -2, 12, 13, col); c.globalAlpha = 1 } c.restore() }
-  function phones(t) { // 12.4s: quitting alone does not stick, quitting together does
-    var d = 12.4, x = X(.5), g = 62, i, alone = io(sg(t, 2.100, 2.500)) * (1 - io(sg(t, 5.100, 5.400))), all = io(sg(t, 8.100, 8.500)), joy = sg(t, 8.600, 8.900) * (1 - sg(t, 10.300, 10.600)), gone = sg(t, 11.200, 11.900);
-    function hands(low) { return { L: [mix(-4, -14, low), mix(-22, -13, low)], R: [mix(5, 14, low), mix(-23, -13, low)] } }
-    function hold(low, col) { return function () { if (low < 1) { c.save(); c.globalAlpha = 1 - all; c.translate(mix(.5, 14, low), mix(-25, -12, low)); c.rotate(low * .4); phone(low < .5, col); c.restore() } } }
-    [-1, 1].forEach(function (e, k) {
-      var s = back(sg(t, .1 + k * .15, .55 + k * .15)) * (1 - gone), h = hands(all), see = t > 6.300 && t < 8.200, up = joy * Math.abs(Math.sin(t * 9 + k)) * 7;
-      at(x + e * g, s, function () { bot({ friend: k ? C.gold : C.blue, x: 0, look: see || t > 8.600 ? -e * .9 : 0, ly: see || all > .5 ? 0 : 1.100, eye: joy > .2 ? 'happy' : 'open', up: up, L: joy > .1 ? [-21, -42] : h.L, R: joy > .1 ? [21, -42] : h.R, front: hold(all, C.blue) }) });
-    });
-    var low = Math.max(alone, all), m = hands(low), nervous = t > 3.300 && t < 5.100, ask = t > 6.100 && t < 7.900;
-    bot({ x: x, look: t > 2.500 && t < 3.300 ? -1 : t > 3.300 && t < 4.100 ? 1 : ask ? (t < 7 ? -.9 : .9) : 0, ly: low > .5 || ask ? 0 : 1.100, eye: joy > .2 ? 'happy' : nervous && t > 4.100 ? 'wide' : 'open', up: joy * Math.abs(Math.sin(t * 9 + 2)) * 9, tilt: nervous ? Math.sin(t * 22) * .012 : 0,
-      L: joy > .1 ? [-21, -44] : ask ? [-20, -36] : m.L, R: joy > .1 ? [21, -44] : m.R, front: hold(low, '#8fd29b') });
-    if (t < 2 || t > 5.500 && t < 6) for (i = 0; i < 3; i++) { var u = (clock * .7 + i / 3) % 1, me = i === 1; c.globalAlpha = Math.sin(Math.PI * u) * sg(t, .6, .9); box(x + (i - 1) * g - 7 + 12, -66 - u * 14, 14, 8, 4, me ? '#7fcf8d' : '#7fb2dd'); [-3, 0, 3].forEach(function (z) { dot(x + (i - 1) * g + 12 + z, -62 - u * 14, 1, C.white) }); c.globalAlpha = 1 }
-    bubble('\u2026', x + 20, -72, t > 4 && t < 5.200 ? back(sg(t, 4, 4.250)) * (1 - sg(t, 5, 5.150)) : 0);
-    say('Together?', x, -72, ask ? back(sg(t, 6.200, 6.450)) * (1 - sg(t, 7.700, 7.900)) : 0);
+    say('More of a comment\u2026', x + 126, -30, q ? back(sg(t, 6.200, 6.450)) * (1 - sg(t, 8.500, 8.700)) : 0);
   }
   function letter(t) { // 7.4s: the editor has written
     var d = 7.4, x = X(.74) - 65, fall = io(sg(t, .2, 1.500)), open = sg(t, 2, 2.300), ey = mix(-120, -25, fall), sway = Math.sin(t * 5) * 13 * (1 - fall), yes = t > 4.100, out = 1 - sg(t, 6.800, 7.100), tense = t > 2.300 && !yes, i;
@@ -359,6 +341,17 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
     if (fall < 1) { c.save(); c.translate(x + sway, ey); c.rotate(sway * .02); box(-10, -7, 20, 13, 1.500, C.cream); ln([-9, -6, 0, 0, 9, -6], 1.200, C.wood); dot(0, 0, 2, C.coral); c.restore() }
     say('Revise & resubmit!', x, -76, yes ? back(sg(t, 4.100, 4.400)) * out : 0);
     if (yes) for (i = 0; i < 16; i++) { var u = sg(t, 4.100, 6.500), a = i * 2.400, v = 34 + (i * 37 % 40); c.save(); c.globalAlpha = 1 - sg(u, .7, 1); c.translate(x + Math.cos(a) * v * (1 - Math.pow(1 - u, 2)) * 1.300, Math.min(-1, -48 - Math.abs(Math.sin(a)) * v * 1.200 * u * (1.700 - u * 1.200) + 62 * u * u)); c.rotate(a + u * 9); box(-2, -1.200, 4, 2.400, .5, [C.coral, C.gold, C.blue, C.white][i % 4]); c.restore() }
+  }
+
+  // ---------- hello ----------
+  var QUIET = 3.6, HELLO = QUIET + 4.3;
+  function hello(t) { // nothing at first, a shy peek, a wave, then he walks in
+    var u = t - QUIET, a = io(sg(u, 0, .5)) * (1 - io(sg(u, 1.400, 1.650))), b = io(sg(u, 2.100, 2.550)), go = day[1].a(), D = go + 30, w = sg(t, HELLO, HELLO + D / 62);
+    if (u < 0) { botX = -60; return 0 }
+    if (w > 0) bot({ x: mix(-6, go, w), ph: hover ? null : t * 9.500, tilt: .34 * (1 - sg(t, HELLO, HELLO + .35)), look: .9 });
+    else if (u < 1.700) bot({ x: mix(-40, -15, a), tilt: .42 * a, look: u > .85 ? .2 : 1, eye: 'open' });
+    else bot({ x: mix(-40, -6, b), tilt: .34 * b, look: .3, eye: u > 2.700 ? 'happy' : 'open', R: b > .6 ? [18, -43 + Math.sin(u * 13) * 3.500] : null });
+    return w;
   }
 
   // ---------- the break ----------
@@ -396,17 +389,16 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
   function near(f, o) { return function () { return X(f) + o } }
   var day = [
     { f: sleep, d: 9.4, a: near(.3, 64), b: near(.3, 64) },
-    { f: cook, d: 10, a: near(.74, -37), b: near(.74, -37) },
-    { f: work, d: 8.8, a: near(.36, 0), b: near(.36, 0) },
-    { f: clean, d: 9.4, a: near(.36, 0), b: near(.36, 0) },
-    { f: seminar, d: 11.6, a: near(.36, 0), b: near(.36, 0) },
-    { f: phones, d: 12.4, a: near(.5, 0), b: near(.5, 0) },
-    { f: soccer, d: 11, a: pitch, b: pitch, muddy: 1 },
-    { f: laundry, d: 10, a: near(.74, -41), b: near(.74, -65) },
+    { f: cook, d: 8.74, s: [2.76, 1.26], a: near(.74, -37), b: near(.74, -37) },
+    { f: work, d: 8.2, a: near(.36, 0), b: near(.36, 0) },
+    { f: clean, d: 6, a: near(.36, 0), b: near(.36, 0) },
+    { f: seminar, d: 10.6, s: [7.4, 1], a: near(.36, 0), b: near(.36, 0) },
+    { f: soccer, d: 10.8, a: near(.27, 0), b: near(.27, 0), muddy: 1 },
+    { f: laundry, d: 8.4, s: [2.6, 1.6], a: near(.74, -41), b: near(.74, -65) },
     { f: letter, d: 7.4, a: near(.74, -65), b: near(.74, -65) },
-    { f: read, d: 11, a: near(.66, 0), b: near(.66, 0), sleepy: 1 }
+    { f: read, d: 9.3, s: [2.5, 1.7], a: near(.66, 0), b: near(.66, 0), sleepy: 1 }
   ];
-  var i = 0, t = 2.6, walking = false, fresh = true, last = 0, raf = 0;
+  var i = 1, t = 0, opening = true, walking = false, fresh = true, last = 0, raf = 0;
   function size() {
     W = band.clientWidth; R = Math.min(W, 400); ox = (W - R) / 2; var d = Math.min(window.devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = HT * d }
@@ -414,13 +406,14 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
   }
   function draw() {
     size(); ghost = dance > 0;
-    if (walking) {
+    if (opening) { if (hello(t) >= 1) { opening = false; t = 0 } }
+    else if (walking) {
       var a = day[i].b(), b = day[(i + 1) % day.length].a(), D = Math.abs(b - a), u = cl(t / Math.min(D / 44, 3.500));
       bot({ x: mix(a, b, u), ph: hover ? null : t * 8.500, look: b > a ? .9 : -.9, eye: day[i].sleepy ? 'sleepy' : 'open', cap: day[i].sleepy, shirt: day[i].muddy, mud: 1 });
       if (u >= 1) { walking = false; i = (i + 1) % day.length; t = 0; fresh = true }
-    } else { day[i].f(t, fresh); fresh = false; if (t >= day[i].d) { t = 0; if (Math.abs(day[(i + 1) % day.length].a() - day[i].b()) < 2) { i = (i + 1) % day.length; fresh = true } else walking = true } }
+    } else { var k = day[i].s; day[i].f(k && t > k[0] ? t + k[1] : t, fresh); fresh = false; if (t >= day[i].d) { t = 0; if (Math.abs(day[(i + 1) % day.length].a() - day[i].b()) < 2) { i = (i + 1) % day.length; fresh = true } else walking = true } }
     if (ghost) breakdance(dance);
-    var lying = !walking && i === 0 && t > 1.2 && t < 6.5;
+    var lying = !opening && !walking && i === 0 && t > 1.2 && t < 6.5;
     btn.style.transform = 'translate(' + ((lying ? X(.3) - 22 : botX) - 24).toFixed(1) + 'px,0)';
   }
   function frame(now) {
@@ -433,7 +426,7 @@ c.fillStyle = C.hair; c.beginPath(); c.moveTo(-16.800, -11); c.quadraticCurveTo(
   }
   btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true });
   btn.addEventListener('pointerleave', function () { hover = false });
-  btn.addEventListener('click', function () { if (dance) return; if (!walking && i === 0 && t > .5 && t < 7.3) { if (t < 4.1) t = 4.1 } else startDance() });
+  btn.addEventListener('click', function () { if (dance || opening) return; if (!walking && i === 0 && t > .5 && t < 7.3) { if (t < 4.1) t = 4.1 } else startDance() });
   function run(on) { if (on && !raf) { last = 0; raf = requestAnimationFrame(frame) } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0 } }
   draw();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { run(e[e.length - 1].isIntersecting) }).observe(cv); else run(true);
